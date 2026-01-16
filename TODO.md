@@ -1,7 +1,7 @@
 Items for human to address:
 
 
-TODO
+TODO for either claude or human
 - [x] Read enough of the wiki https://luck-be-a-landlord.fandom.com/wiki/Luck_be_a_Landlord_Wiki to generate an information-dense summary of the game sufficient to reimplement it and make a plan in ai_notes/implementation.md
 - [x] implement a version of the game where the only symbol is Coin and there are no items
 - [x] implement starting symbols and Farmer and adjacency
@@ -16,10 +16,11 @@ TODO
 - [x] each spin deducts 1 coin, as in the original game, except if the number of coins is 0
 - [x] implement Items starting with Brown Pepper, can be viewed with `lbal item`
 - [x] implement items screen allowing one to enable/disable items. `lbal item [enable/disable] [item name]`
-- [ ] Scrape description of symbols and items from the wiki https://luck-be-a-landlord.fandom.com/wiki/Luck_be_a_Landlord_Wiki and put them in an appropriate data structure, and implement as many as you can.
-    - Test regularly using debug commands
-    - Keep implementing symbols and items
-    - If you have to ask for clarification, continue working on what you can and add a TODO item for the human at the top of this file
+- [x] Scrape description of symbols and items from the wiki https://luck-be-a-landlord.fandom.com/wiki/Luck_be_a_Landlord_Wiki and put them in an appropriate data structure, and implement as many as you can.
+    - 131 symbols implemented with wiki-verified coin values and rarities
+    - 67 wiki-verified items in pool (removed ~30 hallucinated items)
+    - Tests passing, code lints clean
+- [ ] Implement symbol destruction; e.g. Bubble should destruct. 
 - [ ] (for human) test game up to this point. Claude should not do todo items beyond this
 - [ ] implement Essences
 - [ ] (for human) test again

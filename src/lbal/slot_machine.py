@@ -4,7 +4,18 @@ import random
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
-from lbal.symbols import Anchor, Bee, Crab, Dame, Dog, Empty, Farmer, Flower, Symbol
+from lbal.symbols import (
+    Anchor,
+    Bee,
+    Billionaire,
+    Crab,
+    Dame,
+    Dog,
+    Empty,
+    Farmer,
+    Flower,
+    Symbol,
+)
 
 if TYPE_CHECKING:
     from lbal.items import ItemManager
@@ -71,11 +82,15 @@ class SlotMachine:
         """Count Crab symbols in the given row."""
         return sum(1 for col in range(COLS) if isinstance(self.grid[row][col], Crab))
 
-    def is_adjacent_to_human(self, row: int, col: int) -> bool:
+    def is_adjacent_to_human(self, row: int, col: int, exclude_billionaire: bool = False) -> bool:
         """Check if position is adjacent to a human symbol."""
-        return any(
-            "human" in self.grid[r][c].tags for r, c in self.get_adjacent_positions(row, col)
-        )
+        for r, c in self.get_adjacent_positions(row, col):
+            symbol = self.grid[r][c]
+            if "human" in symbol.tags:
+                if exclude_billionaire and isinstance(symbol, Billionaire):
+                    continue
+                return True
+        return False
 
     def is_adjacent_to_dame(self, row: int, col: int) -> bool:
         """Check if position is adjacent to a Dame symbol."""
@@ -131,10 +146,11 @@ class SlotMachine:
                 bonus += crab_bonus
                 reasons.append(f"+{crab_bonus} ({other_crabs} crabs)")
 
-        # Dog human adjacency bonus: +2 if adjacent to human
-        if isinstance(symbol, Dog) and self.is_adjacent_to_human(row, col):
-            bonus += 2
-            reasons.append("+2 (human)")
+        # Dog human adjacency bonus: +2 if adjacent to human (excluding Billionaire)
+        if isinstance(symbol, Dog):
+            if self.is_adjacent_to_human(row, col, exclude_billionaire=True):
+                bonus += 2
+                reasons.append("+2 (human)")
 
         # Dame gem adjacency bonus: 2x for gems
         if "gem" in symbol.tags and self.is_adjacent_to_dame(row, col):

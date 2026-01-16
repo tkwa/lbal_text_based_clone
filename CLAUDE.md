@@ -7,30 +7,36 @@
 - Wiki: https://luck-be-a-landlord.fandom.com/wiki/
 - ONLY implement a symbol/item AFTER reading its wiki page to understand the EXACT behavior
 - Do NOT guess or assume behavior - verify first
-- Common mistakes to avoid:
-  - Wrong coin values (verify rarity affects base value)
-  - Made-up effects that don't exist in the game
-  - Incorrect interaction triggers
 
-### Current Implementation Status
+### Hallucination Warning (Learned from past mistakes)
 
-**Symbols (86 implemented):**
-- Common (41): Coin, Cherry, Pearl, Flower, Cat, Farmer, Anchor, Milk, Cheese, Bee, Banana, Seed, Dog, Mouse, Monkey, Toddler, Dwarf, Miner, Thief, Key, Lockbox, Goldfish, Candy, Ore, Crow, Egg, Robin, Coal, Cultist, Dud, Spirit, Sheep, Rabbit, Turtle, Snail, Ninja, Geologist, Urn, RemovalCapsule, RerollCapsule
-- Uncommon (31): Wine, Orange, Coconut, Crab, Oyster, Bear, Dame, Beer, Safe, TreasureChest, Bubble, Present, Honey, Amethyst, Chick, Chicken, Owl, Clubs, Spades, Hearts, CardDiamonds, Golem, BigOre, Witch, Pirate, Wolf, Martini, ChemicalSeven, BigUrn, Comedian, BountyHunter
-- Rare (9): Apple, Ruby, Sapphire, Emerald, Sun, Moon, Beehive, Bartender, Highlander
-- Very Rare (4): Diamond, Watermelon, Billionaire, Wildcard
+A major audit found ~30 hallucinated items and 32 wrong coin values. Issues included:
+- **Inventing items that don't exist**: Golden Curse, Heart Scale, Adventure Gear, Paw Print, Toxic Waste, Night Sky, Sticky Honey, Gravy Boat, Scope, Sunken Anvil, Crab Pot, Cheap Suit, Comic Book, Ring of Invisibility, Gold Chain, Durian, Briefcase, Sleight of Hand, Chemistry Set, Highlighter, Cauldron, Flying Cardboard, Midas Trap, Suitcase, Fish Bowl, Clover Hourglass, Safety Net, Microphone, File Binder
+- **Confusing categories with symbols**: "Void" is a GROUP containing Void Creature, Void Fruit, Void Stone - not a standalone symbol
+- **Wrong coin values**: Many symbols had incorrect base values (e.g., Spirit should be 6 not 1, Billionaire should be 0 not 36)
+- **Wrong effects**: Item effects were made up rather than matching wiki descriptions
 
-**Items (24 implemented):**
-- Common: BrownPepper, PoolBall, BlackPepper, ChiliPowder, PinkPepper, YellowPepper, Birdhouse, HappyHour, KyleTheKernite, PizzaTheCat, NoriTheRabbit, MaxwellTheBear, OswaldTheMonkey, RickyTheBanana, WantedPoster
-- Uncommon: Horseshoe, Lemon, PiggyBank, FruitBasket, CleaningRag, TripleCoins
-- Rare: BowlingBall
-- Very Rare: FourLeafClover
+**Before implementing ANY symbol/item:**
+1. Fetch the wiki page for that specific symbol/item
+2. Read the EXACT coin value and effects described
+3. Implement ONLY what the wiki says - no assumptions
+
+### Current Implementation Status (Verified Jan 2026)
+
+**Symbols (~131 implemented, wiki-verified):**
+- Common: Coin, Cherry, Pearl, Flower, Cat, Anchor, Milk, Cheese, Bee, Banana, Seed, Dog, Mouse, Monkey, Toddler, Dwarf, Miner, Key, Lockbox, Goldfish, Candy, Ore, Crow, Egg, Robin, Coal, Cultist, Dud, Spirit, Sheep, Rabbit, Turtle, Snail, Ninja, Geologist, Urn, Crab, Oyster, Cow, ShinyPebble, RemovalCapsule, RerollCapsule, and more
+- Uncommon: Wine, Orange, Coconut, Bear, Beer, Safe, TreasureChest, Bubble, Present, Honey, Amethyst, Chick, Chicken, Owl, Clubs, Spades, Hearts, CardDiamonds, Golem, BigOre, Witch, Pirate, Wolf, Martini, ChemicalSeven, BigUrn, Comedian, BountyHunter, Thief, Peach, Diver, VoidCreature, and more
+- Rare: Apple, Ruby, Sapphire, Emerald, Sun, Moon, Beehive, Bartender, Highlander, Farmer, Dame, Pear, Strawberry, VoidFruit, VoidStone, GoldenEgg, and more
+- Very Rare: Diamond, Watermelon, Billionaire, Wildcard, MegaChest
+
+**Items (~67 implemented, wiki-verified):**
+- Verified items include: BrownPepper, Horseshoe, PoolBall, BowlingBall, FourLeafClover, Birdhouse, PiggyBank, FruitBasket, CleaningRag, TripleCoins, peppers (various colors), pet companions (Kyle, Pizza, Nori, Maxwell, Oswald, Ricky, Quigley), DwarvenAnvil, MiningPick, WateringCan, LuckyCat, CursedKatana, and more
 
 **Symbol Effects Implemented:**
 - Anchor: +4 in corners
 - Crab: +3 per other Crab in same row
-- Dog: +2 if adjacent to human
-- Dame: gems adjacent give 2x
+- Dog: +2 if adjacent to human (excluding Billionaire)
+- Dame: adjacent gems give 2x
 - Farmer: 2x for farmer_boost tagged symbols
 - Bee: 2x for adjacent Flower
 

@@ -425,10 +425,10 @@ class Ruby(Symbol):
 
 @dataclass
 class Sapphire(Symbol):
-    """Sapphire - valuable gem."""
+    """Sapphire - gives 2 per spin."""
 
     name: str = "Sapphire"
-    coin_value: int = 3
+    coin_value: int = 2
     display_char: str = "S"
     tags: set[str] = field(default_factory=lambda: {"gem", "mineral"})
 
@@ -455,10 +455,10 @@ class Diamond(Symbol):
 
 @dataclass
 class Amethyst(Symbol):
-    """Amethyst - gem that can be boosted by Dame."""
+    """Amethyst - permanently gives +1 when boosted by other symbols."""
 
     name: str = "Amethyst"
-    coin_value: int = 2
+    coin_value: int = 1
     display_char: str = "A"
     tags: set[str] = field(default_factory=lambda: {"gem", "mineral"})
 
@@ -517,12 +517,12 @@ class Owl(Symbol):
 
 
 @dataclass
-class Robin(Symbol):
-    """Robin Hood - destroys adjacent Apple for 15 coins."""
+class RobinHood(Symbol):
+    """Robin Hood - costs 4/spin, gives 25 every 4 spins, destroys Billionaire/Target/Apple."""
 
     name: str = "Robin Hood"
-    coin_value: int = 1
-    display_char: str = "R"
+    coin_value: int = -4
+    display_char: str = "RH"
     tags: set[str] = field(default_factory=lambda: {"human"})
 
 
@@ -661,10 +661,10 @@ class Pirate(Symbol):
 
 @dataclass
 class Spirit(Symbol):
-    """Spirit - gives 1 coin."""
+    """Spirit - gives 6, destroys self after 4 spins."""
 
     name: str = "Spirit"
-    coin_value: int = 1
+    coin_value: int = 6
     display_char: str = "spr"
     tags: set[str] = field(default_factory=set)
 
@@ -681,10 +681,10 @@ class Sun(Symbol):
 
 @dataclass
 class Moon(Symbol):
-    """Moon - adjacent symbols give 2 more."""
+    """Moon - adjacent Owl/Rabbit/Wolf give 3x more."""
 
     name: str = "Moon"
-    coin_value: int = 2
+    coin_value: int = 3
     display_char: str = "moo"
     tags: set[str] = field(default_factory=set)
 
@@ -781,40 +781,40 @@ class Martini(Symbol):
 
 @dataclass
 class ChemicalSeven(Symbol):
-    """Chemical Seven - special alcohol symbol."""
+    """Chemical Seven - gives 7 when destroyed, adds Lucky Seven item."""
 
     name: str = "Chemical Seven"
-    coin_value: int = 3
+    coin_value: int = 0
     display_char: str = "c7"
     tags: set[str] = field(default_factory=lambda: {"alcohol"})
 
 
 @dataclass
 class Geologist(Symbol):
-    """Geologist - gives +1 per adjacent mineral."""
+    """Geologist - destroys adjacent ores/low gems, +1 per destroy."""
 
     name: str = "Geologist"
-    coin_value: int = 1
+    coin_value: int = 2
     display_char: str = "geo"
     tags: set[str] = field(default_factory=lambda: {"human"})
 
 
 @dataclass
 class Highlander(Symbol):
-    """Highlander - gives 5 coins if only one on board."""
+    """Highlander - gives 6, only one can ever exist."""
 
     name: str = "Highlander"
-    coin_value: int = 5
+    coin_value: int = 6
     display_char: str = "hld"
     tags: set[str] = field(default_factory=lambda: {"human"})
 
 
 @dataclass
 class Wildcard(Symbol):
-    """Wildcard - counts as any symbol for adjacency."""
+    """Wildcard - gives coins equal to highest adjacent symbol."""
 
     name: str = "Wildcard"
-    coin_value: int = 1
+    coin_value: int = 0
     display_char: str = "wcd"
     tags: set[str] = field(default_factory=set)
 
@@ -831,30 +831,30 @@ class Ninja(Symbol):
 
 @dataclass
 class Billionaire(Symbol):
-    """Billionaire - gives lots of coins but can be destroyed."""
+    """Billionaire - gives 39 when destroyed."""
 
     name: str = "Billionaire"
-    coin_value: int = 36
+    coin_value: int = 0
     display_char: str = "bil"
     tags: set[str] = field(default_factory=lambda: {"human"})
 
 
 @dataclass
 class BountyHunter(Symbol):
-    """Bounty Hunter - destroys symbols for coins."""
+    """Bounty Hunter - destroys adjacent Thieves for 20 each."""
 
     name: str = "Bounty Hunter"
-    coin_value: int = 2
+    coin_value: int = 1
     display_char: str = "bnh"
     tags: set[str] = field(default_factory=lambda: {"human"})
 
 
 @dataclass
 class Comedian(Symbol):
-    """Comedian - gives coins."""
+    """Comedian - adjacent Banana/Dog/Monkey/Toddler/Joker give 3x."""
 
     name: str = "Comedian"
-    coin_value: int = 2
+    coin_value: int = 3
     display_char: str = "cmd"
     tags: set[str] = field(default_factory=lambda: {"human"})
 
@@ -879,6 +879,476 @@ class BigUrn(Symbol):
     tags: set[str] = field(default_factory=set)
 
 
+@dataclass
+class Pear(Symbol):
+    """Pear - permanently gains +1 when boosted by other symbols."""
+
+    name: str = "Pear"
+    coin_value: int = 1
+    display_char: str = "per"
+    tags: set[str] = field(default_factory=lambda: {"fruit", "farmer_boost"})
+
+
+@dataclass
+class Peach(Symbol):
+    """Peach - adds Seed when destroyed."""
+
+    name: str = "Peach"
+    coin_value: int = 2
+    display_char: str = "pch"
+    tags: set[str] = field(default_factory=lambda: {"fruit", "farmer_boost"})
+
+
+@dataclass
+class Strawberry(Symbol):
+    """Strawberry - gives +1 if 2+ Strawberries on board."""
+
+    name: str = "Strawberry"
+    coin_value: int = 3
+    display_char: str = "str"
+    tags: set[str] = field(default_factory=lambda: {"fruit", "farmer_boost"})
+
+
+@dataclass
+class VoidFruit(Symbol):
+    """Void Fruit - adjacent Empty give +1, gives 8 when destroyed."""
+
+    name: str = "Void Fruit"
+    coin_value: int = 0
+    display_char: str = "vfr"
+    tags: set[str] = field(default_factory=lambda: {"void", "fruit", "farmer_boost"})
+
+
+@dataclass
+class VoidStone(Symbol):
+    """Void Stone - adjacent Empty give +1, gives 8 when destroyed."""
+
+    name: str = "Void Stone"
+    coin_value: int = 0
+    display_char: str = "vst"
+    tags: set[str] = field(default_factory=lambda: {"void", "gem"})
+
+
+@dataclass
+class ShinyPebble(Symbol):
+    """Shiny Pebble - a small gem."""
+
+    name: str = "Shiny Pebble"
+    coin_value: int = 1
+    display_char: str = "peb"
+    tags: set[str] = field(default_factory=lambda: {"gem"})
+
+
+@dataclass
+class Cow(Symbol):
+    """Cow - produces Milk."""
+
+    name: str = "Cow"
+    coin_value: int = 1
+    display_char: str = "cow"
+    tags: set[str] = field(default_factory=lambda: {"animal", "farmer_boost"})
+
+
+@dataclass
+class GoldenEgg(Symbol):
+    """Golden Egg - a valuable egg."""
+
+    name: str = "Golden Egg"
+    coin_value: int = 4
+    display_char: str = "GEG"
+    tags: set[str] = field(default_factory=lambda: {"bird", "farmer_boost"})
+
+
+@dataclass
+class Diver(Symbol):
+    """Diver - can destroy anchors and pearls for bonus."""
+
+    name: str = "Diver"
+    coin_value: int = 2
+    display_char: str = "div"
+    tags: set[str] = field(default_factory=lambda: {"human"})
+
+
+@dataclass
+class MegaChest(Symbol):
+    """Mega Chest - gives 100 when destroyed."""
+
+    name: str = "Mega Chest"
+    coin_value: int = 0
+    display_char: str = "MCH"
+    tags: set[str] = field(default_factory=lambda: {"container"})
+
+
+@dataclass
+class BananaPeel(Symbol):
+    """Banana Peel - destroys adjacent Thief, then destroys itself."""
+
+    name: str = "Banana Peel"
+    coin_value: int = 1
+    display_char: str = "bp"
+    tags: set[str] = field(default_factory=set)
+
+
+@dataclass
+class Goose(Symbol):
+    """Goose - 1% chance to add Golden Egg."""
+
+    name: str = "Goose"
+    coin_value: int = 1
+    display_char: str = "gse"
+    tags: set[str] = field(default_factory=lambda: {"animal", "bird"})
+
+
+@dataclass
+class Magpie(Symbol):
+    """Magpie - costs 1/spin, gives 9 every 4 spins."""
+
+    name: str = "Magpie"
+    coin_value: int = -1
+    display_char: str = "mpg"
+    tags: set[str] = field(default_factory=lambda: {"animal", "bird"})
+
+
+@dataclass
+class Gambler(Symbol):
+    """Gambler - destroyed when dice roll 1, pays 2 per spin when destroyed."""
+
+    name: str = "Gambler"
+    coin_value: int = 1
+    display_char: str = "gmb"
+    tags: set[str] = field(default_factory=lambda: {"human"})
+
+
+@dataclass
+class LightBulb(Symbol):
+    """Light Bulb - adjacent minerals give 2x, destroys after 5 boosts."""
+
+    name: str = "Light Bulb"
+    coin_value: int = 1
+    display_char: str = "lb"
+    tags: set[str] = field(default_factory=set)
+
+
+@dataclass
+class ThreeSidedDie(Symbol):
+    """Three-Sided Die - gives 1-3 randomly."""
+
+    name: str = "Three-Sided Die"
+    coin_value: int = 2
+    display_char: str = "d3"
+    tags: set[str] = field(default_factory=lambda: {"die"})
+
+
+@dataclass
+class FiveSidedDie(Symbol):
+    """Five-Sided Die - gives 1-5 randomly."""
+
+    name: str = "Five-Sided Die"
+    coin_value: int = 3
+    display_char: str = "d5"
+    tags: set[str] = field(default_factory=lambda: {"die"})
+
+
+@dataclass
+class Sloth(Symbol):
+    """Sloth - gives coins every few spins."""
+
+    name: str = "Sloth"
+    coin_value: int = 1
+    display_char: str = "slo"
+    tags: set[str] = field(default_factory=lambda: {"animal"})
+
+
+@dataclass
+class Hooligan(Symbol):
+    """Hooligan - destroys adjacent Urns/Big Urns/Tombs for 6 each."""
+
+    name: str = "Hooligan"
+    coin_value: int = 2
+    display_char: str = "hoo"
+    tags: set[str] = field(default_factory=lambda: {"human"})
+
+
+@dataclass
+class Target(Symbol):
+    """Target - gives 2, gives 10 when destroyed by arrows."""
+
+    name: str = "Target"
+    coin_value: int = 2
+    display_char: str = "tgt"
+    tags: set[str] = field(default_factory=set)
+
+
+@dataclass
+class Rain(Symbol):
+    """Rain - adjacent Flower 2x, adjacent Seeds 50% more likely to grow."""
+
+    name: str = "Rain"
+    coin_value: int = 2
+    display_char: str = "rai"
+    tags: set[str] = field(default_factory=set)
+
+
+@dataclass
+class Jellyfish(Symbol):
+    """Jellyfish - gives 2, grants 1 removal token when removed."""
+
+    name: str = "Jellyfish"
+    coin_value: int = 2
+    display_char: str = "jly"
+    tags: set[str] = field(default_factory=lambda: {"animal"})
+
+
+@dataclass
+class Pufferfish(Symbol):
+    """Pufferfish - aquatic symbol."""
+
+    name: str = "Pufferfish"
+    coin_value: int = 2
+    display_char: str = "puf"
+    tags: set[str] = field(default_factory=lambda: {"animal"})
+
+
+@dataclass
+class SandDollar(Symbol):
+    """Sand Dollar - gives 2, gives 10 when removed."""
+
+    name: str = "Sand Dollar"
+    coin_value: int = 2
+    display_char: str = "sd"
+    tags: set[str] = field(default_factory=set)
+
+
+@dataclass
+class BarOfSoap(Symbol):
+    """Bar of Soap - cleans adjacent symbols."""
+
+    name: str = "Bar of Soap"
+    coin_value: int = 1
+    display_char: str = "sop"
+    tags: set[str] = field(default_factory=set)
+
+
+@dataclass
+class BronzeArrow(Symbol):
+    """Bronze Arrow - pointed symbols give 2x."""
+
+    name: str = "Bronze Arrow"
+    coin_value: int = 0
+    display_char: str = "ba"
+    tags: set[str] = field(default_factory=lambda: {"arrow"})
+
+
+@dataclass
+class SilverArrow(Symbol):
+    """Silver Arrow - pointed symbols give 3x."""
+
+    name: str = "Silver Arrow"
+    coin_value: int = 0
+    display_char: str = "sa"
+    tags: set[str] = field(default_factory=lambda: {"arrow"})
+
+
+@dataclass
+class GoldenArrow(Symbol):
+    """Golden Arrow - pointed symbols give 4x."""
+
+    name: str = "Golden Arrow"
+    coin_value: int = 0
+    display_char: str = "ga"
+    tags: set[str] = field(default_factory=lambda: {"arrow"})
+
+
+@dataclass
+class CoconutHalf(Symbol):
+    """Coconut Half - created when Coconut is destroyed."""
+
+    name: str = "Coconut Half"
+    coin_value: int = 2
+    display_char: str = "ch"
+    tags: set[str] = field(default_factory=lambda: {"fruit"})
+
+
+@dataclass
+class RabbitFluff(Symbol):
+    """Rabbit Fluff - 1.2x better rare odds."""
+
+    name: str = "Rabbit Fluff"
+    coin_value: int = 2
+    display_char: str = "rf"
+    tags: set[str] = field(default_factory=set)
+
+
+@dataclass
+class MatryoshkaDoll(Symbol):
+    """Matryoshka Doll - contains smaller dolls."""
+
+    name: str = "Matryoshka Doll"
+    coin_value: int = 1
+    display_char: str = "mat"
+    tags: set[str] = field(default_factory=set)
+
+
+@dataclass
+class VoidCreature(Symbol):
+    """Void Creature - adjacent Empty give +1, gives 8 when destroyed."""
+
+    name: str = "Void Creature"
+    coin_value: int = 0
+    display_char: str = "vcr"
+    tags: set[str] = field(default_factory=lambda: {"void"})
+
+
+@dataclass
+class EldritchCreature(Symbol):
+    """Eldritch Creature - destroys Cultists/Witches/Hexes, +1 per destroy."""
+
+    name: str = "Eldritch Creature"
+    coin_value: int = 4
+    display_char: str = "eld"
+    tags: set[str] = field(default_factory=lambda: {"void"})
+
+
+@dataclass
+class MidasBomb(Symbol):
+    """Midas Bomb - turns adjacent symbols to gold."""
+
+    name: str = "Midas Bomb"
+    coin_value: int = 0
+    display_char: str = "mdb"
+    tags: set[str] = field(default_factory=set)
+
+
+@dataclass
+class KingMidas(Symbol):
+    """King Midas - adds Coin each spin, adjacent Coin give 3x."""
+
+    name: str = "King Midas"
+    coin_value: int = 1
+    display_char: str = "km"
+    tags: set[str] = field(default_factory=lambda: {"human"})
+
+
+@dataclass
+class Joker(Symbol):
+    """Joker - adjacent suit cards give 2x."""
+
+    name: str = "Joker"
+    coin_value: int = 3
+    display_char: str = "jok"
+    tags: set[str] = field(default_factory=lambda: {"card"})
+
+
+@dataclass
+class CardShark(Symbol):
+    """Card Shark - boosts card symbols."""
+
+    name: str = "Card Shark"
+    coin_value: int = 2
+    display_char: str = "csk"
+    tags: set[str] = field(default_factory=lambda: {"human"})
+
+
+@dataclass
+class Chef(Symbol):
+    """Chef - boosts food symbols."""
+
+    name: str = "Chef"
+    coin_value: int = 2
+    display_char: str = "chf"
+    tags: set[str] = field(default_factory=lambda: {"human"})
+
+
+@dataclass
+class Dove(Symbol):
+    """Dove - a peaceful bird."""
+
+    name: str = "Dove"
+    coin_value: int = 2
+    display_char: str = "dov"
+    tags: set[str] = field(default_factory=lambda: {"animal", "bird"})
+
+
+@dataclass
+class Omelette(Symbol):
+    """Omelette - created from eggs."""
+
+    name: str = "Omelette"
+    coin_value: int = 3
+    display_char: str = "oml"
+    tags: set[str] = field(default_factory=lambda: {"food"})
+
+
+@dataclass
+class Mine(Symbol):
+    """Mine - adds 1 Ore each spin, adds Mining Pick when destroyed."""
+
+    name: str = "Mine"
+    coin_value: int = 4
+    display_char: str = "mne"
+    tags: set[str] = field(default_factory=set)
+
+
+@dataclass
+class MagicKey(Symbol):
+    """Magic Key - opens chests."""
+
+    name: str = "Magic Key"
+    coin_value: int = 2
+    display_char: str = "mk"
+    tags: set[str] = field(default_factory=set)
+
+
+@dataclass
+class Tomb(Symbol):
+    """Tomb - gives 3, adds Spirit when destroyed."""
+
+    name: str = "Tomb"
+    coin_value: int = 3
+    display_char: str = "tmb"
+    tags: set[str] = field(default_factory=set)
+
+
+@dataclass
+class FrozenFossil(Symbol):
+    """Frozen Fossil - adds Eldritch Creature after 20 spins."""
+
+    name: str = "Frozen Fossil"
+    coin_value: int = 0
+    display_char: str = "fos"
+    tags: set[str] = field(default_factory=set)
+
+
+@dataclass
+class GeneralZaroff(Symbol):
+    """General Zaroff - destroys adjacent faces for 25 each."""
+
+    name: str = "General Zaroff"
+    coin_value: int = 1
+    display_char: str = "gz"
+    tags: set[str] = field(default_factory=lambda: {"human"})
+
+
+@dataclass
+class MrsFruit(Symbol):
+    """Mrs. Fruit - boosts fruit symbols."""
+
+    name: str = "Mrs. Fruit"
+    coin_value: int = 2
+    display_char: str = "mrf"
+    tags: set[str] = field(default_factory=lambda: {"human"})
+
+
+@dataclass
+class Beastmaster(Symbol):
+    """Beastmaster - boosts animal symbols."""
+
+    name: str = "Beastmaster"
+    coin_value: int = 2
+    display_char: str = "bst"
+    tags: set[str] = field(default_factory=lambda: {"human"})
+
+
 # All available symbols for the symbol pool
 STARTER_SYMBOLS: list[type[Symbol]] = [Coin, Cherry, Pearl, Flower, Cat]
 
@@ -889,7 +1359,6 @@ COMMON_SYMBOLS: list[type[Symbol]] = [
     Pearl,
     Flower,
     Cat,
-    Farmer,
     Anchor,
     Milk,
     Cheese,
@@ -902,7 +1371,6 @@ COMMON_SYMBOLS: list[type[Symbol]] = [
     Toddler,
     Dwarf,
     Miner,
-    Thief,
     Key,
     Lockbox,
     Goldfish,
@@ -910,20 +1378,27 @@ COMMON_SYMBOLS: list[type[Symbol]] = [
     Ore,
     Crow,
     Egg,
-    Robin,
-    RemovalCapsule,
-    RerollCapsule,
     Coal,
     Cultist,
     Dud,
-    Spirit,
     Sheep,
-    Rabbit,
     Turtle,
     Snail,
-    Ninja,
-    Geologist,
     Urn,
+    Crab,
+    Oyster,
+    ShinyPebble,
+    Owl,
+    BountyHunter,
+    Beer,
+    Bubble,
+    Present,
+    BananaPeel,
+    Goose,
+    Magpie,
+    Gambler,
+    LightBulb,
+    ThreeSidedDie,
 ]
 
 # Uncommon rarity symbols
@@ -931,47 +1406,82 @@ UNCOMMON_SYMBOLS: list[type[Symbol]] = [
     Wine,
     Orange,
     Coconut,
-    Crab,
-    Oyster,
     Bear,
-    Dame,
-    Beer,
+    Peach,
     Safe,
-    TreasureChest,
-    Bubble,
-    Present,
-    Honey,
-    Amethyst,
     Chick,
-    Chicken,
-    Owl,
     Clubs,
     Spades,
     Hearts,
     CardDiamonds,
     Golem,
     BigOre,
-    Witch,
-    Pirate,
     Wolf,
-    Martini,
     ChemicalSeven,
     BigUrn,
-    Comedian,
-    BountyHunter,
+    Thief,
+    Ninja,
+    Rabbit,
+    RemovalCapsule,
+    RerollCapsule,
+    VoidFruit,
+    VoidStone,
+    Sapphire,
+    FiveSidedDie,
+    Sloth,
+    Hooligan,
+    Target,
+    Rain,
+    Jellyfish,
+    Pufferfish,
+    SandDollar,
+    BarOfSoap,
+    BronzeArrow,
+    CoconutHalf,
+    RabbitFluff,
+    MatryoshkaDoll,
+    VoidCreature,
 ]
 
 # Rare rarity symbols
 RARE_SYMBOLS: list[type[Symbol]] = [
     Apple,
     Ruby,
-    Sapphire,
     Emerald,
     Sun,
     Moon,
     Beehive,
     Bartender,
-    Highlander,
+    Farmer,
+    Dame,
+    Pear,
+    Strawberry,
+    GoldenEgg,
+    Spirit,
+    Geologist,
+    Cow,
+    Honey,
+    Chicken,
+    Comedian,
+    Diver,
+    TreasureChest,
+    Martini,
+    Witch,
+    Amethyst,
+    RobinHood,
+    SilverArrow,
+    Joker,
+    CardShark,
+    Chef,
+    Dove,
+    Omelette,
+    Mine,
+    MagicKey,
+    Tomb,
+    FrozenFossil,
+    GeneralZaroff,
+    MrsFruit,
+    Beastmaster,
 ]
 
 # Very rare symbols
@@ -980,6 +1490,13 @@ VERY_RARE_SYMBOLS: list[type[Symbol]] = [
     Watermelon,
     Billionaire,
     Wildcard,
+    MegaChest,
+    Highlander,
+    Pirate,
+    GoldenArrow,
+    EldritchCreature,
+    MidasBomb,
+    KingMidas,
 ]
 
 # All symbols combined for debug spawn
