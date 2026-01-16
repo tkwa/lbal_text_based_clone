@@ -1,5 +1,9 @@
 # Claude Notes for Luck Be A Litmus Project
 
+## Playtesting
+
+When you playtest, especially if the user mentions fun, don't write a bash script to play for you, instead make each choice yourself.
+
 ## LBAL Symbol/Item Implementation (Critical)
 
 **ALWAYS check the Luck Be A Landlord wiki before implementing any symbol or item.**

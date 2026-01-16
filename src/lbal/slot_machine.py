@@ -6,14 +6,24 @@ from typing import TYPE_CHECKING
 
 from lbal.symbols import (
     Anchor,
+    Bear,
     Bee,
     Billionaire,
+    Bubble,
+    Cat,
+    Cheese,
+    Coal,
     Crab,
     Dame,
+    Diamond,
     Dog,
     Empty,
     Farmer,
     Flower,
+    Goldfish,
+    Honey,
+    Milk,
+    Mouse,
     Symbol,
 )
 
@@ -30,6 +40,12 @@ class SpinResult:
 
     total_coins: int = 0
     symbol_payouts: list[tuple[str, int, int, str]] = field(default_factory=list)
+    destroyed: list[tuple[str, int, int, str]] = field(
+        default_factory=list
+    )  # (name, row, col, reason)
+    transformed: list[tuple[str, str, int, int]] = field(
+        default_factory=list
+    )  # (from, to, row, col)
 
 
 class SlotMachine:
@@ -105,6 +121,100 @@ class SlotMachine:
             for r, c in self.get_adjacent_positions(row, col)
             if isinstance(self.grid[r][c], Empty)
         )
+
+    def process_eater_destruction(self, result: "SpinResult") -> int:
+        """Process symbols that eat adjacent symbols. Returns bonus coins."""
+        bonus_coins = 0
+        to_destroy: list[tuple[int, int, str]] = []
+
+        for row in range(ROWS):
+            for col in range(COLS):
+                symbol = self.grid[row][col]
+                if isinstance(symbol, Empty):
+                    continue
+
+                # Cat eats adjacent Milk for 9 each
+                if isinstance(symbol, Cat):
+                    for r, c in self.get_adjacent_positions(row, col):
+                        if isinstance(self.grid[r][c], Milk):
+                            to_destroy.append((r, c, f"eaten by Cat at ({row},{col})"))
+                            bonus_coins += 9
+
+                # Bear eats adjacent Honey for 40 each
+                elif isinstance(symbol, Bear):
+                    for r, c in self.get_adjacent_positions(row, col):
+                        if isinstance(self.grid[r][c], Honey):
+                            to_destroy.append((r, c, f"eaten by Bear at ({row},{col})"))
+                            bonus_coins += 40
+
+                # Mouse eats adjacent Cheese for 20 each
+                elif isinstance(symbol, Mouse):
+                    for r, c in self.get_adjacent_positions(row, col):
+                        if isinstance(self.grid[r][c], Cheese):
+                            to_destroy.append((r, c, f"eaten by Mouse at ({row},{col})"))
+                            bonus_coins += 20
+
+                # Goldfish eats adjacent Bubble for 15 each
+                elif isinstance(symbol, Goldfish):
+                    for r, c in self.get_adjacent_positions(row, col):
+                        if isinstance(self.grid[r][c], Bubble):
+                            to_destroy.append((r, c, f"eaten by Goldfish at ({row},{col})"))
+                            bonus_coins += 15
+
+        # Process destructions (avoid duplicates)
+        destroyed_positions: set[tuple[int, int]] = set()
+        for r, c, reason in to_destroy:
+            if (r, c) not in destroyed_positions:
+                destroyed_positions.add((r, c))
+                name = self.grid[r][c].name
+                result.destroyed.append((name, r, c, reason))
+                self.grid[r][c] = Empty()
+
+        return bonus_coins
+
+    def process_self_destruct(self, result: "SpinResult") -> None:
+        """Process payout-based self-destruction and spin-based timers."""
+        for row in range(ROWS):
+            for col in range(COLS):
+                symbol = self.grid[row][col]
+                if isinstance(symbol, Empty):
+                    continue
+
+                # Increment payout count for symbols with max_payouts
+                if symbol.max_payouts > 0:
+                    symbol.payout_count += 1
+                    if symbol.payout_count >= symbol.max_payouts:
+                        result.destroyed.append(
+                            (
+                                symbol.name,
+                                row,
+                                col,
+                                f"self-destruct after {symbol.max_payouts} payouts",
+                            )
+                        )
+                        self.grid[row][col] = Empty()
+                        continue
+
+                # Increment spin count for symbols with max_spins
+                if symbol.max_spins > 0:
+                    symbol.spin_count += 1
+                    if symbol.spin_count >= symbol.max_spins:
+                        # Coal transforms to Diamond
+                        if isinstance(symbol, Coal):
+                            new_symbol = Diamond()
+                            self.grid[row][col] = new_symbol
+                            result.transformed.append((symbol.name, "Diamond", row, col))
+                        else:
+                            # Other symbols just self-destruct
+                            result.destroyed.append(
+                                (
+                                    symbol.name,
+                                    row,
+                                    col,
+                                    f"self-destruct after {symbol.max_spins} spins",
+                                )
+                            )
+                            self.grid[row][col] = Empty()
 
     def calculate_symbol_payout(
         self, row: int, col: int, item_bonus: int = 0, item_multiplier: float = 1.0
@@ -186,6 +296,13 @@ class SlotMachine:
                 payout, reason = self.calculate_symbol_payout(row, col, item_bonus, item_mult)
                 result.symbol_payouts.append((symbol.name, row, col, reason))
                 result.total_coins += payout
+
+        # Process eater destruction (Cat eats Milk, Bear eats Honey, etc.)
+        destruction_bonus = self.process_eater_destruction(result)
+        result.total_coins += destruction_bonus
+
+        # Process self-destruct counters and transformations
+        self.process_self_destruct(result)
 
         return result
 

@@ -408,3 +408,157 @@ class TestSymbolEffects:
 
         assert payout == 4  # base 3 + 1 from Fruit Basket
         assert "+1 (items)" in reason
+
+
+class TestDestructionMechanics:
+    """Tests for symbol destruction and transformation."""
+
+    def test_cat_destroys_adjacent_milk(self) -> None:
+        """Cat destroys adjacent Milk and gives 9 coins."""
+        from lbal.symbols import Cat, Empty, Milk
+
+        server = GameServer(seed=42, debug_mode=True)
+        machine = server.game.machine
+
+        # Clear the board
+        for row in range(4):
+            for col in range(5):
+                machine.grid[row][col] = Empty()
+
+        # Place cat and milk adjacent
+        machine.grid[0][0] = Cat()
+        machine.grid[0][1] = Milk()
+
+        # Mock RNG that doesn't shuffle (keeps positions fixed)
+        class FixedRng:
+            def shuffle(self, lst: list) -> None:
+                pass  # Don't shuffle
+
+            def random(self) -> float:
+                return 0.5
+
+        result = machine.spin(FixedRng(), None)  # type: ignore
+
+        # Cat base 1 + Milk base 1 + 9 destruction bonus = 11
+        # But milk is destroyed, so: Cat 1 + Milk 1 (before destruction) + 9 = 11
+        assert len(result.destroyed) == 1
+        assert result.destroyed[0][0] == "Milk"
+        assert "eaten by Cat" in result.destroyed[0][3]
+
+    def test_bubble_self_destructs_after_3_payouts(self) -> None:
+        """Bubble destroys itself after giving coins 3 times."""
+        from lbal.symbols import Bubble, Empty
+
+        server = GameServer(seed=42, debug_mode=True)
+        machine = server.game.machine
+
+        # Clear the board
+        for row in range(4):
+            for col in range(5):
+                machine.grid[row][col] = Empty()
+
+        # Place a bubble
+        bubble = Bubble()
+        machine.grid[0][0] = bubble
+
+        class FixedRng:
+            def shuffle(self, lst: list) -> None:
+                pass
+
+            def random(self) -> float:
+                return 0.5
+
+        # First 2 spins: bubble should still exist
+        for _ in range(2):
+            result = machine.spin(FixedRng(), None)  # type: ignore
+            assert len(result.destroyed) == 0
+            assert not isinstance(machine.grid[0][0], Empty)
+
+        # Third spin: bubble should self-destruct
+        result = machine.spin(FixedRng(), None)  # type: ignore
+        assert len(result.destroyed) == 1
+        assert result.destroyed[0][0] == "Bubble"
+        assert "self-destruct after 3 payouts" in result.destroyed[0][3]
+        assert isinstance(machine.grid[0][0], Empty)
+
+    def test_bear_destroys_adjacent_honey(self) -> None:
+        """Bear destroys adjacent Honey and gives 40 coins."""
+        from lbal.symbols import Bear, Empty, Honey
+
+        server = GameServer(seed=42, debug_mode=True)
+        machine = server.game.machine
+
+        # Clear the board
+        for row in range(4):
+            for col in range(5):
+                machine.grid[row][col] = Empty()
+
+        # Place bear and honey adjacent
+        machine.grid[0][0] = Bear()
+        machine.grid[0][1] = Honey()
+
+        class FixedRng:
+            def shuffle(self, lst: list) -> None:
+                pass
+
+            def random(self) -> float:
+                return 0.5
+
+        result = machine.spin(FixedRng(), None)  # type: ignore
+
+        assert len(result.destroyed) == 1
+        assert result.destroyed[0][0] == "Honey"
+        assert "eaten by Bear" in result.destroyed[0][3]
+        # Bear 2 + Honey 1 + 40 destruction = 43
+        assert result.total_coins == 43
+
+
+class TestBoardAwareItems:
+    """Tests for items that need board state."""
+
+    def test_lemon_gives_coins_for_empty_slots(self) -> None:
+        """Lemon gives 1 coin per empty slot."""
+        from lbal.items import Lemon
+        from lbal.symbols import Cherry, Empty
+
+        server = GameServer(seed=42, debug_mode=True)
+        machine = server.game.machine
+
+        # Clear the board, leaving 18 empty slots
+        for row in range(4):
+            for col in range(5):
+                machine.grid[row][col] = Empty()
+        machine.grid[0][0] = Cherry()
+        machine.grid[0][1] = Cherry()
+
+        # Add Lemon item
+        server.game.items.add_item(Lemon())
+
+        # Check board bonus
+        bonus = server.game.items.on_spin_with_board(machine.grid, 0)
+        assert bonus == 18  # 18 empty slots * 1 coin each
+
+    def test_yellow_pepper_gives_coins_when_full(self) -> None:
+        """Yellow Pepper gives 2 coins when board is full."""
+        from lbal.items import YellowPepper
+        from lbal.symbols import Cherry, Empty
+
+        server = GameServer(seed=42, debug_mode=True)
+        machine = server.game.machine
+
+        # Fill the board
+        for row in range(4):
+            for col in range(5):
+                machine.grid[row][col] = Cherry()
+
+        # Add Yellow Pepper item
+        server.game.items.add_item(YellowPepper())
+
+        # Check board bonus
+        bonus = server.game.items.on_spin_with_board(machine.grid, 0)
+        assert bonus == 2  # Board is full
+
+        # Now empty a slot
+        machine.grid[0][0] = Empty()
+        bonus = server.game.items.on_spin_with_board(machine.grid, 0)
+        assert bonus == 0  # Board has empty slot

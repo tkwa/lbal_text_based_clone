@@ -20,7 +20,27 @@ TODO for either claude or human
     - 131 symbols implemented with wiki-verified coin values and rarities
     - 67 wiki-verified items in pool (removed ~30 hallucinated items)
     - Tests passing, code lints clean
-- [ ] Implement symbol destruction; e.g. Bubble should destruct. 
+- [x] make high priority refactors from ai_notes/refactor.md
+    - Deleted ~35 hallucinated item classes
+    - Fixed CardboardBox (gives removal token every 9 spins) and XRayMachine (uncommon, ore gives rare+ gems)
+    - Added item rarity pools (COMMON_ITEMS, UNCOMMON_ITEMS, RARE_ITEMS, VERY_RARE_ITEMS)
+- [x] Implement symbol destruction/removal; e.g. Bubble should destruct after 3? turns, symbols should eat other symbols correctly. Inventory should list autodestruct timers. Remember the distinction between transformation, destruction, and removal
+    - Bubble self-destructs after 3 payouts
+    - Spirit self-destructs after 4 payouts
+    - Dud self-destructs after 33 spins
+    - Coal transforms to Diamond after 20 spins
+    - Cat destroys adjacent Milk (+9), Bear destroys Honey (+40), Mouse destroys Cheese (+20), Goldfish destroys Bubble (+15)
+    - Inventory shows payout timers for self-destruct symbols
+- [x] Use the correct rarity weightings based on rent cycle
+    - Rent 0: 100% Common
+    - Rent 1: 90% Common, 10% Uncommon
+    - Rent 2+: Progressively better odds (up to 68% Common, 30% Uncommon, 1.5% Rare, 0.5% Very Rare at rent 5+)
+- [x] Test that the ai mode (using bash command only) is functional by playing yourself, and make fixes as necessary
+    - All commands work: spin, choose, state, reroll, remove, item, debug subcommands, quit
+- [x] Implement the rest of the Items
+    - Added board-aware item effects (Lemon, YellowPepper, BluePepper, GreenPepper, RedPepper, CyanPepper, WhitePepper)
+    - CardboardBox gives removal token every 9 spins, Recycling gives reroll token each spin
+    - 28 tests passing
 - [ ] (for human) test game up to this point. Claude should not do todo items beyond this
 - [ ] implement Essences
 - [ ] (for human) test again

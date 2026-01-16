@@ -76,6 +76,10 @@ class DebugLogger:
         self.log(f"\nSpin result: {result.total_coins} coins")
         for name, row, col, reason in result.symbol_payouts:
             self.log(f"  {name} at ({row},{col}): {reason}")
+        for name, row, col, reason in result.destroyed:
+            self.log(f"  DESTROYED: {name} at ({row},{col}) - {reason}")
+        for old_name, new_name, row, col in result.transformed:
+            self.log(f"  TRANSFORMED: {old_name} -> {new_name} at ({row},{col})")
 
     def log_action(self, action: str) -> None:
         """Log a player action."""
@@ -142,6 +146,21 @@ class Game:
         if item_bonus > 0:
             self.logger.log_action(f"ITEM_EFFECT: +{item_bonus} coins from items on spin")
 
+        # Add item bonuses that need board state
+        board_bonus = self.items.on_spin_with_board(self.machine.grid, spin_coins)
+        if board_bonus > 0:
+            item_bonus += board_bonus
+            self.logger.log_action(f"ITEM_EFFECT: +{board_bonus} coins from board-aware items")
+
+        # Collect tokens from items
+        removal_tokens, reroll_tokens = self.items.get_tokens_on_spin()
+        if removal_tokens > 0:
+            self.removal_tokens += removal_tokens
+            self.logger.log_action(f"ITEM_EFFECT: +{removal_tokens} removal tokens from items")
+        if reroll_tokens > 0:
+            self.reroll_tokens += reroll_tokens
+            self.logger.log_action(f"ITEM_EFFECT: +{reroll_tokens} reroll tokens from items")
+
         total_earned = spin_coins + item_bonus
         self.coins += total_earned
         self.rent.use_spin()
@@ -195,17 +214,35 @@ class Game:
                     self.logger.log_action(f"ITEM_EFFECT: +{item_coins} coins from items")
             return result
 
+    def get_rarity_weights(self) -> tuple[float, float, float, float]:
+        """Get rarity weights based on rent payments made."""
+        # Weights change based on times_rent_paid (current_payment - 1)
+        times_paid = self.rent.current_payment - 1
+        # (common, uncommon, rare, very_rare)
+        if times_paid <= 0:
+            return (1.00, 0.00, 0.00, 0.00)
+        elif times_paid == 1:
+            return (0.90, 0.10, 0.00, 0.00)
+        elif times_paid == 2:
+            return (0.79, 0.20, 0.01, 0.00)
+        elif times_paid == 3:
+            return (0.74, 0.25, 0.01, 0.00)
+        elif times_paid == 4:
+            return (0.69, 0.29, 0.015, 0.005)
+        else:  # 5+
+            return (0.68, 0.30, 0.015, 0.005)
+
     def generate_symbol_choices(self) -> list[Symbol]:
-        """Generate 3 random symbol choices with rarity weighting."""
-        # Rarity weights: Common 60%, Uncommon 25%, Rare 12%, Very Rare 3%
+        """Generate 3 random symbol choices with rarity weighting based on rent cycle."""
+        common_w, uncommon_w, rare_w, very_rare_w = self.get_rarity_weights()
         choices: list[Symbol] = []
         for _ in range(3):
             roll = self.rng.random()
-            if roll < 0.60:
+            if roll < common_w:
                 symbol_class = self.rng.choice(COMMON_SYMBOLS)
-            elif roll < 0.85:
+            elif roll < common_w + uncommon_w:
                 symbol_class = self.rng.choice(UNCOMMON_SYMBOLS)
-            elif roll < 0.97:
+            elif roll < common_w + uncommon_w + rare_w:
                 symbol_class = self.rng.choice(RARE_SYMBOLS)
             else:
                 symbol_class = self.rng.choice(VERY_RARE_SYMBOLS)
@@ -317,13 +354,35 @@ class Game:
         if not symbols:
             print("  No symbols on the board.")
         else:
-            # Count symbols by name
-            counts: dict[str, int] = {}
+            # Group symbols by name with timer info
+            symbol_info: dict[str, list[tuple[int, int, int, int]]] = {}
             for s in symbols:
-                counts[s.name] = counts.get(s.name, 0) + 1
-            for name, count in sorted(counts.items()):
-                symbol = next(s for s in symbols if s.name == name)
-                print(f"    {name} x{count} ({symbol.coin_value} coin each)")
+                if s.name not in symbol_info:
+                    symbol_info[s.name] = []
+                symbol_info[s.name].append(
+                    (s.coin_value, s.payout_count, s.max_payouts, s.spin_count)
+                )
+
+            for name in sorted(symbol_info.keys()):
+                info_list = symbol_info[name]
+                count = len(info_list)
+                coin_value = info_list[0][0]
+                line = f"    {name} x{count} ({coin_value} coin each)"
+
+                # Show timer info if applicable
+                max_payouts = info_list[0][2]
+                if max_payouts > 0:
+                    payouts_left = [max_payouts - p[1] for p in info_list]
+                    line += f" [payouts left: {payouts_left}]"
+
+                print(line)
+
+            # Separately list symbols with spin timers
+            for s in symbols:
+                if s.max_spins > 0:
+                    spins_left = s.max_spins - s.spin_count
+                    print(f"    Timer: {s.name} - {spins_left} spins remaining")
+
         print(f"\n  Total symbols: {len(symbols)}/20")
         print("  =================\n")
         input("  Press Enter to continue...")

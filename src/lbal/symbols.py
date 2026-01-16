@@ -11,6 +11,10 @@ class Symbol:
     coin_value: int = 0
     display_char: str = " "
     tags: set[str] = field(default_factory=set)
+    payout_count: int = 0  # Tracks payouts for self-destruct
+    spin_count: int = 0  # Tracks spins for transformation/destruct
+    max_payouts: int = 0  # 0 = no self-destruct; >0 = destroys after N payouts
+    max_spins: int = 0  # 0 = no timer; >0 = destroys/transforms after N spins
 
     def __str__(self) -> str:
         return self.display_char
@@ -43,7 +47,7 @@ class Cherry(Symbol):
 
     name: str = "Cherry"
     coin_value: int = 1
-    display_char: str = "c"
+    display_char: str = "CHR"
     tags: set[str] = field(default_factory=lambda: {"fruit", "farmer_boost"})
 
 
@@ -53,7 +57,7 @@ class Pearl(Symbol):
 
     name: str = "Pearl"
     coin_value: int = 1
-    display_char: str = "o"
+    display_char: str = "PRL"
     tags: set[str] = field(default_factory=lambda: {"mineral"})
 
 
@@ -63,17 +67,17 @@ class Flower(Symbol):
 
     name: str = "Flower"
     coin_value: int = 1
-    display_char: str = "*"
+    display_char: str = "FLR"
     tags: set[str] = field(default_factory=lambda: {"farmer_boost"})
 
 
 @dataclass
 class Cat(Symbol):
-    """Cat - destroys adjacent Milk for bonus coins (not implemented yet)."""
+    """Cat - destroys adjacent Milk for 9 coins each."""
 
     name: str = "Cat"
     coin_value: int = 1
-    display_char: str = "~"
+    display_char: str = "CAT"
     tags: set[str] = field(default_factory=lambda: {"animal"})
 
 
@@ -86,7 +90,7 @@ class Farmer(Symbol):
 
     name: str = "Farmer"
     coin_value: int = 2
-    display_char: str = "F"
+    display_char: str = "FMR"
     tags: set[str] = field(default_factory=lambda: {"human"})
 
 
@@ -109,7 +113,7 @@ class Milk(Symbol):
 
     name: str = "Milk"
     coin_value: int = 1
-    display_char: str = "M"
+    display_char: str = "MLK"
     tags: set[str] = field(default_factory=lambda: {"food"})
 
 
@@ -119,7 +123,7 @@ class Cheese(Symbol):
 
     name: str = "Cheese"
     coin_value: int = 1
-    display_char: str = "C"
+    display_char: str = "CHZ"
     tags: set[str] = field(default_factory=lambda: {"food"})
 
 
@@ -129,7 +133,7 @@ class Wine(Symbol):
 
     name: str = "Wine"
     coin_value: int = 2
-    display_char: str = "W"
+    display_char: str = "WIN"
     tags: set[str] = field(default_factory=lambda: {"alcohol"})
 
 
@@ -149,7 +153,7 @@ class Bee(Symbol):
 
     name: str = "Bee"
     coin_value: int = 1
-    display_char: str = "B"
+    display_char: str = "BEE"
     tags: set[str] = field(default_factory=lambda: {"animal"})
 
 
@@ -159,7 +163,7 @@ class Banana(Symbol):
 
     name: str = "Banana"
     coin_value: int = 1
-    display_char: str = "b"
+    display_char: str = "BAN"
     tags: set[str] = field(default_factory=lambda: {"fruit", "farmer_boost"})
 
 
@@ -169,7 +173,7 @@ class Oyster(Symbol):
 
     name: str = "Oyster"
     coin_value: int = 1
-    display_char: str = "O"
+    display_char: str = "OYS"
     tags: set[str] = field(default_factory=lambda: {"animal"})
 
 
@@ -179,7 +183,7 @@ class Seed(Symbol):
 
     name: str = "Seed"
     coin_value: int = 1
-    display_char: str = "s"
+    display_char: str = "SED"
     tags: set[str] = field(default_factory=lambda: {"plant"})
 
 
@@ -189,7 +193,7 @@ class Apple(Symbol):
 
     name: str = "Apple"
     coin_value: int = 3
-    display_char: str = "a"
+    display_char: str = "APL"
     tags: set[str] = field(default_factory=lambda: {"fruit", "farmer_boost"})
 
 
@@ -199,7 +203,7 @@ class Orange(Symbol):
 
     name: str = "Orange"
     coin_value: int = 2
-    display_char: str = "r"
+    display_char: str = "ORG"
     tags: set[str] = field(default_factory=lambda: {"fruit", "farmer_boost"})
 
 
@@ -209,7 +213,7 @@ class Coconut(Symbol):
 
     name: str = "Coconut"
     coin_value: int = 1
-    display_char: str = "n"
+    display_char: str = "CCN"
     tags: set[str] = field(default_factory=lambda: {"fruit", "farmer_boost"})
 
 
@@ -219,7 +223,7 @@ class Dog(Symbol):
 
     name: str = "Dog"
     coin_value: int = 1
-    display_char: str = "D"
+    display_char: str = "DOG"
     tags: set[str] = field(default_factory=lambda: {"animal"})
 
 
@@ -229,7 +233,7 @@ class Mouse(Symbol):
 
     name: str = "Mouse"
     coin_value: int = 1
-    display_char: str = "m"
+    display_char: str = "MSE"
     tags: set[str] = field(default_factory=lambda: {"animal"})
 
 
@@ -239,7 +243,7 @@ class Monkey(Symbol):
 
     name: str = "Monkey"
     coin_value: int = 1
-    display_char: str = "K"
+    display_char: str = "MNK"
     tags: set[str] = field(default_factory=lambda: {"animal"})
 
 
@@ -249,7 +253,7 @@ class Bear(Symbol):
 
     name: str = "Bear"
     coin_value: int = 2
-    display_char: str = "ber"
+    display_char: str = "BAR"
     tags: set[str] = field(default_factory=lambda: {"animal"})
 
 
@@ -259,7 +263,7 @@ class Honey(Symbol):
 
     name: str = "Honey"
     coin_value: int = 1
-    display_char: str = "H"
+    display_char: str = "HNY"
     tags: set[str] = field(default_factory=lambda: {"food"})
 
 
@@ -269,7 +273,7 @@ class Toddler(Symbol):
 
     name: str = "Toddler"
     coin_value: int = 1
-    display_char: str = "T"
+    display_char: str = "TOD"
     tags: set[str] = field(default_factory=lambda: {"human"})
 
 
@@ -279,7 +283,7 @@ class Dame(Symbol):
 
     name: str = "Dame"
     coin_value: int = 2
-    display_char: str = "d"
+    display_char: str = "DAM"
     tags: set[str] = field(default_factory=lambda: {"human"})
 
 
@@ -289,7 +293,7 @@ class Dwarf(Symbol):
 
     name: str = "Dwarf"
     coin_value: int = 1
-    display_char: str = "w"
+    display_char: str = "DWF"
     tags: set[str] = field(default_factory=lambda: {"human"})
 
 
@@ -299,7 +303,7 @@ class Beer(Symbol):
 
     name: str = "Beer"
     coin_value: int = 1
-    display_char: str = "bee"
+    display_char: str = "BER"
     tags: set[str] = field(default_factory=lambda: {"alcohol"})
 
 
@@ -319,7 +323,7 @@ class Ore(Symbol):
 
     name: str = "Ore"
     coin_value: int = 1
-    display_char: str = "O"
+    display_char: str = "ORE"
     tags: set[str] = field(default_factory=lambda: {"mineral"})
 
 
@@ -329,7 +333,7 @@ class Thief(Symbol):
 
     name: str = "Thief"
     coin_value: int = -1
-    display_char: str = "!"
+    display_char: str = "THF"
     tags: set[str] = field(default_factory=lambda: {"human"})
 
 
@@ -339,7 +343,7 @@ class Key(Symbol):
 
     name: str = "Key"
     coin_value: int = 1
-    display_char: str = "k"
+    display_char: str = "KEY"
     tags: set[str] = field(default_factory=set)
 
 
@@ -349,7 +353,7 @@ class Lockbox(Symbol):
 
     name: str = "Lockbox"
     coin_value: int = 1
-    display_char: str = "["
+    display_char: str = "LBX"
     tags: set[str] = field(default_factory=lambda: {"container"})
 
 
@@ -359,7 +363,7 @@ class Safe(Symbol):
 
     name: str = "Safe"
     coin_value: int = 1
-    display_char: str = "{"
+    display_char: str = "SAF"
     tags: set[str] = field(default_factory=lambda: {"container"})
 
 
@@ -369,7 +373,7 @@ class TreasureChest(Symbol):
 
     name: str = "Treasure Chest"
     coin_value: int = 2
-    display_char: str = "="
+    display_char: str = "TCH"
     tags: set[str] = field(default_factory=lambda: {"container"})
 
 
@@ -379,7 +383,7 @@ class Goldfish(Symbol):
 
     name: str = "Goldfish"
     coin_value: int = 1
-    display_char: str = "g"
+    display_char: str = "GLD"
     tags: set[str] = field(default_factory=lambda: {"animal"})
 
 
@@ -389,8 +393,9 @@ class Bubble(Symbol):
 
     name: str = "Bubble"
     coin_value: int = 2
-    display_char: str = "0"
+    display_char: str = "BUB"
     tags: set[str] = field(default_factory=set)
+    max_payouts: int = 3  # Self-destructs after 3 payouts
 
 
 @dataclass
@@ -399,7 +404,7 @@ class Candy(Symbol):
 
     name: str = "Candy"
     coin_value: int = 1
-    display_char: str = "y"
+    display_char: str = "CND"
     tags: set[str] = field(default_factory=lambda: {"food", "sweet"})
 
 
@@ -409,7 +414,7 @@ class Present(Symbol):
 
     name: str = "Present"
     coin_value: int = 1
-    display_char: str = "P"
+    display_char: str = "PRS"
     tags: set[str] = field(default_factory=lambda: {"sweet"})
 
 
@@ -419,7 +424,7 @@ class Ruby(Symbol):
 
     name: str = "Ruby"
     coin_value: int = 3
-    display_char: str = "R"
+    display_char: str = "RBY"
     tags: set[str] = field(default_factory=lambda: {"gem", "mineral"})
 
 
@@ -429,7 +434,7 @@ class Sapphire(Symbol):
 
     name: str = "Sapphire"
     coin_value: int = 2
-    display_char: str = "S"
+    display_char: str = "SPH"
     tags: set[str] = field(default_factory=lambda: {"gem", "mineral"})
 
 
@@ -439,7 +444,7 @@ class Emerald(Symbol):
 
     name: str = "Emerald"
     coin_value: int = 3
-    display_char: str = "E"
+    display_char: str = "EMR"
     tags: set[str] = field(default_factory=lambda: {"gem", "mineral"})
 
 
@@ -459,7 +464,7 @@ class Amethyst(Symbol):
 
     name: str = "Amethyst"
     coin_value: int = 1
-    display_char: str = "A"
+    display_char: str = "AME"
     tags: set[str] = field(default_factory=lambda: {"gem", "mineral"})
 
 
@@ -472,7 +477,7 @@ class Crow(Symbol):
 
     name: str = "Crow"
     coin_value: int = 2
-    display_char: str = "v"
+    display_char: str = "CRW"
     tags: set[str] = field(default_factory=lambda: {"bird", "animal"})
 
 
@@ -482,7 +487,7 @@ class Chick(Symbol):
 
     name: str = "Chick"
     coin_value: int = 1
-    display_char: str = "p"
+    display_char: str = "CHK"
     tags: set[str] = field(default_factory=lambda: {"bird", "animal"})
 
 
@@ -502,7 +507,7 @@ class Egg(Symbol):
 
     name: str = "Egg"
     coin_value: int = 1
-    display_char: str = "e"
+    display_char: str = "EGG"
     tags: set[str] = field(default_factory=lambda: {"bird"})
 
 
@@ -535,7 +540,7 @@ class RemovalCapsule(Symbol):
 
     name: str = "Removal Capsule"
     coin_value: int = 0
-    display_char: str = "X"
+    display_char: str = "-X-"
     tags: set[str] = field(default_factory=lambda: {"capsule"})
 
 
@@ -545,7 +550,7 @@ class RerollCapsule(Symbol):
 
     name: str = "Reroll Capsule"
     coin_value: int = 0
-    display_char: str = "?"
+    display_char: str = "-?-"
     tags: set[str] = field(default_factory=lambda: {"capsule"})
 
 
@@ -557,6 +562,7 @@ class Coal(Symbol):
     coin_value: int = 0
     display_char: str = "coa"
     tags: set[str] = field(default_factory=lambda: {"mineral"})
+    max_spins: int = 20  # Transforms to Diamond after 20 spins
 
 
 @dataclass
@@ -637,6 +643,7 @@ class Dud(Symbol):
     coin_value: int = 0
     display_char: str = "dud"
     tags: set[str] = field(default_factory=set)
+    max_spins: int = 33  # Self-destructs after 33 spins
 
 
 @dataclass
@@ -661,12 +668,13 @@ class Pirate(Symbol):
 
 @dataclass
 class Spirit(Symbol):
-    """Spirit - gives 6, destroys self after 4 spins."""
+    """Spirit - gives 6, destroys self after 4 payouts."""
 
     name: str = "Spirit"
     coin_value: int = 6
     display_char: str = "spr"
     tags: set[str] = field(default_factory=set)
+    max_payouts: int = 4  # Self-destructs after 4 payouts
 
 
 @dataclass
@@ -691,21 +699,11 @@ class Moon(Symbol):
 
 @dataclass
 class Wolf(Symbol):
-    """Wolf - destroys adjacent Sheep."""
+    """Wolf - gives 2 coins."""
 
     name: str = "Wolf"
     coin_value: int = 2
     display_char: str = "wlf"
-    tags: set[str] = field(default_factory=lambda: {"animal"})
-
-
-@dataclass
-class Sheep(Symbol):
-    """Sheep - gives 1 coin."""
-
-    name: str = "Sheep"
-    coin_value: int = 1
-    display_char: str = "shp"
     tags: set[str] = field(default_factory=lambda: {"animal"})
 
 
@@ -1381,7 +1379,6 @@ COMMON_SYMBOLS: list[type[Symbol]] = [
     Coal,
     Cultist,
     Dud,
-    Sheep,
     Turtle,
     Snail,
     Urn,

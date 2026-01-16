@@ -1,7 +1,7 @@
 """Items for Luck Be A Litmus."""
 
 from dataclasses import dataclass
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from lbal.symbols import Symbol
@@ -28,6 +28,10 @@ class Item:
         """Called after spin completes. Returns additional coins to award."""
         return 0
 
+    def on_spin_with_board(self, grid: list[list[Any]], total_coins: int) -> int:
+        """Called with board state after spin. Returns additional coins."""
+        return 0
+
     def on_skip(self) -> int:
         """Called when player skips adding a symbol. Returns coins to award."""
         return 0
@@ -39,6 +43,10 @@ class Item:
     def get_symbol_multiplier(self, symbol: "Symbol") -> float:
         """Return multiplier for a symbol based on its tags."""
         return 1.0
+
+    def get_tokens_on_spin(self) -> tuple[int, int]:
+        """Return (removal_tokens, reroll_tokens) to award after spin."""
+        return (0, 0)
 
 
 @dataclass
@@ -130,6 +138,10 @@ class YellowPepper(Item):
     description: str = "Gives 2 coins if none of the symbols are Empty."
     rarity: str = "Common"
 
+    def on_spin_with_board(self, grid: list[list[Any]], total_coins: int) -> int:
+        has_empty = any(s.name == "Empty" for row in grid for s in row)
+        return 0 if has_empty else 2
+
 
 @dataclass
 class Lemon(Item):
@@ -138,6 +150,10 @@ class Lemon(Item):
     name: str = "Lemon"
     description: str = "Empty slots give 1 coin."
     rarity: str = "Uncommon"
+
+    def on_spin_with_board(self, grid: list[list[Any]], total_coins: int) -> int:
+        count = sum(1 for row in grid for s in row if s.name == "Empty")
+        return count
 
 
 @dataclass
@@ -316,6 +332,10 @@ class BluePepper(Item):
     description: str = "Gives 3 if at least 3 Empty."
     rarity: str = "Common"
 
+    def on_spin_with_board(self, grid: list[list[Any]], total_coins: int) -> int:
+        count = sum(1 for row in grid for s in row if s.name == "Empty")
+        return 3 if count >= 3 else 0
+
 
 @dataclass
 class GreenPepper(Item):
@@ -325,6 +345,15 @@ class GreenPepper(Item):
     description: str = "Gives 3 if at least 3 same symbols."
     rarity: str = "Common"
 
+    def on_spin_with_board(self, grid: list[list[Any]], total_coins: int) -> int:
+        from collections import Counter
+
+        names = [s.name for row in grid for s in row if s.name != "Empty"]
+        if not names:
+            return 0
+        counts = Counter(names)
+        return 3 if counts.most_common(1)[0][1] >= 3 else 0
+
 
 @dataclass
 class RedPepper(Item):
@@ -333,6 +362,12 @@ class RedPepper(Item):
     name: str = "Red Pepper"
     description: str = "Gives 5 if every symbol different."
     rarity: str = "Common"
+
+    def on_spin_with_board(self, grid: list[list[Any]], total_coins: int) -> int:
+        names = [s.name for row in grid for s in row if s.name != "Empty"]
+        if not names:
+            return 0
+        return 5 if len(names) == len(set(names)) else 0
 
 
 @dataclass
@@ -351,6 +386,16 @@ class CyanPepper(Item):
     name: str = "Cyan Pepper"
     description: str = "Gives 3 unless 3+ same symbols."
     rarity: str = "Common"
+
+    def on_spin_with_board(self, grid: list[list[Any]], total_coins: int) -> int:
+        from collections import Counter
+
+        names = [s.name for row in grid for s in row if s.name != "Empty"]
+        if not names:
+            return 3
+        counts = Counter(names)
+        has_3_same = counts.most_common(1)[0][1] >= 3
+        return 0 if has_3_same else 3
 
 
 @dataclass
@@ -378,6 +423,9 @@ class WhitePepper(Item):
     name: str = "White Pepper"
     description: str = "Gives 3 for multiples of 3 earned."
     rarity: str = "Common"
+
+    def on_spin_with_board(self, grid: list[list[Any]], total_coins: int) -> int:
+        return 3 if total_coins > 0 and total_coins % 3 == 0 else 0
 
 
 @dataclass
@@ -564,6 +612,9 @@ class Recycling(Item):
     description: str = "Gain reroll token each spin."
     rarity: str = "Very Rare"
 
+    def get_tokens_on_spin(self) -> tuple[int, int]:
+        return (0, 1)  # Give 1 reroll token each spin
+
 
 @dataclass
 class BlackCat(Item):
@@ -619,15 +670,6 @@ class TreasureMap(Item):
 
     name: str = "Treasure Map"
     description: str = "Destroy after 20 spins for Key + Chest."
-    rarity: str = "Common"
-
-
-@dataclass
-class Guillotine(Item):
-    """Human symbols have 30% chance to be destroyed for coins."""
-
-    name: str = "Guillotine"
-    description: str = "30% destroy humans for coins."
     rarity: str = "Common"
 
 
@@ -698,138 +740,20 @@ class SwappingDevice(Item):
 
 
 @dataclass
-class ComicBook(Item):
-    """Superhero symbols give +1."""
-
-    name: str = "Comic Book"
-    description: str = "Superheros give +1."
-    rarity: str = "Common"
-
-    def get_symbol_bonus(self, symbol: "Symbol") -> int:
-        return 1 if symbol.name == "Superhero" else 0
-
-
-@dataclass
-class Microphone(Item):
-    """Singers give 2x coins."""
-
-    name: str = "Microphone"
-    description: str = "Singers give 2x."
-    rarity: str = "Common"
-
-    def get_symbol_multiplier(self, symbol: "Symbol") -> float:
-        return 2.0 if symbol.name in ("Singer", "Disco Ball") else 1.0
-
-
-@dataclass
-class FishBowl(Item):
-    """Fish symbols give +1."""
-
-    name: str = "Fish Bowl"
-    description: str = "Fish give +1."
-    rarity: str = "Common"
-
-    def get_symbol_bonus(self, symbol: "Symbol") -> int:
-        return 1 if "fish" in symbol.tags else 0
-
-
-@dataclass
-class ShinyPebble(Item):
-    """Magpie gives 2x coins."""
-
-    name: str = "Shiny Pebble"
-    description: str = "Magpie gives 2x."
-    rarity: str = "Common"
-
-    def get_symbol_multiplier(self, symbol: "Symbol") -> float:
-        return 2.0 if symbol.name == "Magpie" else 1.0
-
-
-@dataclass
-class RingofInvisibility(Item):
-    """Thieves don't steal from you."""
-
-    name: str = "Ring of Invisibility"
-    description: str = "Thieves can't steal from you."
-    rarity: str = "Rare"
-
-
-@dataclass
-class GravyBoat(Item):
-    """Food symbols give +1."""
-
-    name: str = "Gravy Boat"
-    description: str = "Food gives +1."
-    rarity: str = "Common"
-
-    def get_symbol_bonus(self, symbol: "Symbol") -> int:
-        return 1 if "food" in symbol.tags else 0
-
-
-@dataclass
-class Scope(Item):
-    """Snipers give 2x coins."""
-
-    name: str = "Scope"
-    description: str = "Snipers give 2x."
-    rarity: str = "Rare"
-
-    def get_symbol_multiplier(self, symbol: "Symbol") -> float:
-        return 2.0 if symbol.name == "Sniper" else 1.0
-
-
-@dataclass
-class FileBinder(Item):
-    """Adds a Tax Form symbol when obtained."""
-
-    name: str = "File Binder"
-    description: str = "Adds Tax Form symbol."
-    rarity: str = "Common"
-
-
-@dataclass
-class CrabPot(Item):
-    """Crabs give +1."""
-
-    name: str = "Crab Pot"
-    description: str = "Crabs give +1."
-    rarity: str = "Common"
-
-    def get_symbol_bonus(self, symbol: "Symbol") -> int:
-        return 1 if symbol.name == "Crab" else 0
-
-
-@dataclass
-class SunkenAnvil(Item):
-    """Anchor gives 2x coins."""
-
-    name: str = "Sunken Anvil"
-    description: str = "Anchor gives 2x."
-    rarity: str = "Rare"
-
-    def get_symbol_multiplier(self, symbol: "Symbol") -> float:
-        return 2.0 if symbol.name == "Anchor" else 1.0
-
-
-@dataclass
 class CardboardBox(Item):
-    """Gives 1 per symbol that isn't giving coins."""
+    """Gives 1 removal token every 9 spins."""
 
     name: str = "Cardboard Box"
-    description: str = "Gives 1 per 0-coin symbol."
+    description: str = "Gives 1 removal token every 9 spins."
     rarity: str = "Uncommon"
+    spin_counter: int = 0
 
-
-@dataclass
-class CheapSuit(Item):
-    """Billionaires give 1x more coins."""
-
-    name: str = "Cheap Suit"
-    description: str = "Billionaires give +1x."
-    rarity: str = "Rare"
-
-    def get_symbol_multiplier(self, symbol: "Symbol") -> float:
-        return 2.0 if symbol.name == "Billionaire" else 1.0
+    def get_tokens_on_spin(self) -> tuple[int, int]:
+        self.spin_counter += 1
+        if self.spin_counter >= 9:
+            self.spin_counter = 0
+            return (1, 0)  # Give 1 removal token
+        return (0, 0)
 
 
 @dataclass
@@ -863,263 +787,25 @@ class BoosterPack(Item):
 
 
 @dataclass
-class SafetyNet(Item):
-    """Destroy to pay half rent once."""
-
-    name: str = "Safety Net"
-    description: str = "Destroy to pay half rent once."
-    rarity: str = "Rare"
-
-
-@dataclass
-class BrokenMirror(Item):
-    """Copies all items when destroyed."""
-
-    name: str = "Broken Mirror"
-    description: str = "Copies all items when destroyed."
-    rarity: str = "Rare"
-
-
-@dataclass
-class ChemistrySet(Item):
-    """Chemicals give +1."""
-
-    name: str = "Chemistry Set"
-    description: str = "Chemicals give +1."
-    rarity: str = "Common"
-
-    def get_symbol_bonus(self, symbol: "Symbol") -> int:
-        return 1 if "chemical" in symbol.tags else 0
-
-
-@dataclass
-class Highlighter(Item):
-    """Tax Forms give +1."""
-
-    name: str = "Highlighter"
-    description: str = "Tax Forms give +1."
-    rarity: str = "Common"
-
-    def get_symbol_bonus(self, symbol: "Symbol") -> int:
-        return 1 if symbol.name == "Tax Form" else 0
-
-
-@dataclass
-class Cauldron(Item):
-    """Witches give 2x coins."""
-
-    name: str = "Cauldron"
-    description: str = "Witches give 2x."
-    rarity: str = "Uncommon"
-
-    def get_symbol_multiplier(self, symbol: "Symbol") -> float:
-        return 2.0 if symbol.name == "Witch" else 1.0
-
-
-@dataclass
-class Briefcase(Item):
-    """Gives 3 coins every 3 spins."""
-
-    name: str = "Briefcase"
-    description: str = "Gives 3 every 3 spins."
-    rarity: str = "Common"
-
-
-@dataclass
-class Durian(Item):
-    """Gives 15 coins, then destroys self and adjacent items."""
-
-    name: str = "Durian"
-    description: str = "Gives 15, destroys adjacent items."
-    rarity: str = "Uncommon"
-
-
-@dataclass
-class SleightOfHand(Item):
-    """Card symbols give +1."""
-
-    name: str = "Sleight of Hand"
-    description: str = "Cards give +1."
-    rarity: str = "Common"
-
-    def get_symbol_bonus(self, symbol: "Symbol") -> int:
-        return 1 if "card" in symbol.tags else 0
-
-
-@dataclass
-class CloverHourglass(Item):
-    """Gains 1 spin before rent every 3 rents."""
-
-    name: str = "Clover Hourglass"
-    description: str = "+1 spin every 3 rents."
-    rarity: str = "Very Rare"
-
-
-@dataclass
-class Suitcase(Item):
-    """Gives 5 coins every 5 spins."""
-
-    name: str = "Suitcase"
-    description: str = "Gives 5 every 5 spins."
-    rarity: str = "Uncommon"
-
-
-@dataclass
-class GoldChain(Item):
-    """Celebrities give 2x coins."""
-
-    name: str = "Gold Chain"
-    description: str = "Celebrities give 2x."
-    rarity: str = "Common"
-
-    def get_symbol_multiplier(self, symbol: "Symbol") -> float:
-        return 2.0 if symbol.name == "Celebrity" else 1.0
-
-
-@dataclass
-class MidasTrap(Item):
-    """50% to transform adjacent symbols to Coin."""
-
-    name: str = "Midas' Trap"
-    description: str = "50% transform adjacent to Coin."
-    rarity: str = "Very Rare"
-
-
-@dataclass
-class FlyingCardboard(Item):
-    """Empty gives 1 coin each."""
-
-    name: str = "Flying Cardboard"
-    description: str = "Empty gives 1 each."
-    rarity: str = "Rare"
-
-
-@dataclass
-class PawPrint(Item):
-    """Animals give +1."""
-
-    name: str = "Paw Print"
-    description: str = "Animals give +1."
-    rarity: str = "Uncommon"
-
-    def get_symbol_bonus(self, symbol: "Symbol") -> int:
-        return 1 if "animal" in symbol.tags else 0
-
-
-@dataclass
 class XRayMachine(Item):
-    """Ores produce better gems when destroyed."""
+    """Ore and Big Ore will only add Rare or better symbols."""
 
     name: str = "X-ray Machine"
-    description: str = "Ores produce better gems."
-    rarity: str = "Rare"
-
-
-@dataclass
-class AdventureGear(Item):
-    """Explorer gives 2x coins."""
-
-    name: str = "Adventure Gear"
-    description: str = "Explorer gives 2x."
-    rarity: str = "Common"
-
-    def get_symbol_multiplier(self, symbol: "Symbol") -> float:
-        return 2.0 if symbol.name == "Explorer" else 1.0
-
-
-@dataclass
-class VoidStone(Item):
-    """Void creatures give +3."""
-
-    name: str = "Void Stone"
-    description: str = "Void creatures give +3."
-    rarity: str = "Rare"
-
-    def get_symbol_bonus(self, symbol: "Symbol") -> int:
-        return 3 if "void" in symbol.tags else 0
-
-
-@dataclass
-class NightSky(Item):
-    """Moon gives 2x coins."""
-
-    name: str = "Night Sky"
-    description: str = "Moon gives 2x."
-    rarity: str = "Common"
-
-    def get_symbol_multiplier(self, symbol: "Symbol") -> float:
-        return 2.0 if symbol.name == "Moon" else 1.0
-
-
-@dataclass
-class StickyHoney(Item):
-    """Bees give +2."""
-
-    name: str = "Sticky Honey"
-    description: str = "Bees give +2."
-    rarity: str = "Common"
-
-    def get_symbol_bonus(self, symbol: "Symbol") -> int:
-        return 2 if symbol.name == "Bee" else 0
-
-
-@dataclass
-class ToxicWaste(Item):
-    """Chemical spills give 2x coins."""
-
-    name: str = "Toxic Waste"
-    description: str = "Chemical Spills give 2x."
+    description: str = "Ore and Big Ore only add Rare+ gems."
     rarity: str = "Uncommon"
 
-    def get_symbol_multiplier(self, symbol: "Symbol") -> float:
-        return 2.0 if symbol.name == "Chemical Spill" else 1.0
 
-
-@dataclass
-class HeartScale(Item):
-    """Dragon gives 2x coins."""
-
-    name: str = "Heart Scale"
-    description: str = "Dragon gives 2x."
-    rarity: str = "Rare"
-
-    def get_symbol_multiplier(self, symbol: "Symbol") -> float:
-        return 2.0 if symbol.name == "Dragon" else 1.0
-
-
-@dataclass
-class GoldenCurse(Item):
-    """Golden symbols give +5."""
-
-    name: str = "Golden Curse"
-    description: str = "Golden gives +5."
-    rarity: str = "Very Rare"
-
-    def get_symbol_bonus(self, symbol: "Symbol") -> int:
-        if "Golden" in symbol.name:
-            return 5
-        return 0
-
-
-# All available items (verified against wiki)
-ALL_ITEMS: list[type[Item]] = [
+# Item rarity pools for weighted selection
+COMMON_ITEMS: list[type[Item]] = [
     BrownPepper,
-    Horseshoe,
     PoolBall,
-    BowlingBall,
     BlackPepper,
     ChiliPowder,
     PinkPepper,
     YellowPepper,
-    Lemon,
-    FourLeafClover,
     Birdhouse,
-    PiggyBank,
     HappyHour,
-    FruitBasket,
-    CleaningRag,
     KyleTheKernite,
-    TripleCoins,
     PizzaTheCat,
     NoriTheRabbit,
     MaxwellTheBear,
@@ -1143,34 +829,54 @@ ALL_ITEMS: list[type[Item]] = [
     LuckyCat,
     QuigleyTheWolf,
     RainCloud,
+    EggCarton,
+    TreasureMap,
+    Fertilizer,
+    CheckeredFlag,
+]
+
+UNCOMMON_ITEMS: list[type[Item]] = [
+    Horseshoe,
+    Lemon,
+    PiggyBank,
+    FruitBasket,
+    CleaningRag,
+    TripleCoins,
     CursedKatana,
     RustyGear,
+    BlackCat,
+    ComfyPillow,
+    CoinOnAString,
+    SwappingDevice,
+    CardboardBox,
+    XRayMachine,
+]
+
+RARE_ITEMS: list[type[Item]] = [
+    BowlingBall,
     AnthropologyDegree,
     ChickenCoop,
     LuckyDice,
+    HolyWater,
+    Quiver,
+    Sunglasses,
+    OilCan,
+    Protractor,
+    BoosterPack,
+]
+
+VERY_RARE_ITEMS: list[type[Item]] = [
+    FourLeafClover,
     AncientLizardBlade,
     GoldenCarrot,
     Copycat,
     Recycling,
-    BlackCat,
-    EggCarton,
-    HolyWater,
-    ComfyPillow,
-    Quiver,
-    TreasureMap,
-    Fertilizer,
-    CoinOnAString,
-    Sunglasses,
-    OilCan,
-    Protractor,
     Telescope,
-    SwappingDevice,
-    CardboardBox,
     VoidParty,
-    CheckeredFlag,
-    BoosterPack,
-    XRayMachine,
 ]
+
+# All available items (verified against wiki)
+ALL_ITEMS: list[type[Item]] = COMMON_ITEMS + UNCOMMON_ITEMS + RARE_ITEMS + VERY_RARE_ITEMS
 
 
 class ItemManager:
@@ -1208,6 +914,13 @@ class ItemManager:
         total = 0
         for item in self.get_enabled_items():
             total += item.on_spin_end(total_coins)
+        return total
+
+    def on_spin_with_board(self, grid: list[list[Any]], total_coins: int) -> int:
+        """Trigger all enabled items' board-aware effects."""
+        total = 0
+        for item in self.get_enabled_items():
+            total += item.on_spin_with_board(grid, total_coins)
         return total
 
     def on_skip(self) -> int:
@@ -1255,3 +968,13 @@ class ItemManager:
             if item_mult != 1.0:
                 multiplier *= item_mult
         return multiplier
+
+    def get_tokens_on_spin(self) -> tuple[int, int]:
+        """Collect tokens from all enabled items. Returns (removal, reroll)."""
+        removal = 0
+        reroll = 0
+        for item in self.get_enabled_items():
+            r, rr = item.get_tokens_on_spin()
+            removal += r
+            reroll += rr
+        return (removal, reroll)
