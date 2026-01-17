@@ -26,9 +26,7 @@ def clear_screen() -> None:
     print("\033[2J\033[H", end="")
 
 
-def display_header(
-    coins: int, rent: RentTracker, removal_tokens: int = 0, reroll_tokens: int = 0
-) -> None:
+def display_header(coins: int, rent: RentTracker, removal_tokens: int = 0, reroll_tokens: int = 0) -> None:
     """Display game status header."""
     print("=" * 45)
     print("          LUCK BE A LITMUS")
@@ -359,9 +357,7 @@ class Game:
             for s in symbols:
                 if s.name not in symbol_info:
                     symbol_info[s.name] = []
-                symbol_info[s.name].append(
-                    (s.coin_value, s.payout_count, s.max_payouts, s.spin_count)
-                )
+                symbol_info[s.name].append((s.coin_value, s.payout_count, s.max_payouts, s.spin_count))
 
             for name in sorted(symbol_info.keys()):
                 info_list = symbol_info[name]

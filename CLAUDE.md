@@ -15,15 +15,16 @@ When you playtest, especially if the user mentions fun, don't write a bash scrip
 ### Hallucination Warning (Learned from past mistakes)
 
 A major audit found ~30 hallucinated items and 32 wrong coin values. Issues included:
-- **Inventing items that don't exist**: Golden Curse, Heart Scale, Adventure Gear, Paw Print, Toxic Waste, Night Sky, Sticky Honey, Gravy Boat, Scope, Sunken Anvil, Crab Pot, Cheap Suit, Comic Book, Ring of Invisibility, Gold Chain, Durian, Briefcase, Sleight of Hand, Chemistry Set, Highlighter, Cauldron, Flying Cardboard, Midas Trap, Suitcase, Fish Bowl, Clover Hourglass, Safety Net, Microphone, File Binder
-- **Confusing categories with symbols**: "Void" is a GROUP containing Void Creature, Void Fruit, Void Stone - not a standalone symbol
+- **Inventing items that don't exist**
+- **Not checking description**: e.g. for Robin Hood, the description is "Gives 25 every 4 spins. Adjacent Thief, Bronze Arrow, Golden Arrow, and Silver Arrow give 3 more. Destroys adjacent Billionaire, Target, and Apple. Gives 15 for each Billionaire, Target, and Apple destroyed."
 - **Wrong coin values**: Many symbols had incorrect base values (e.g., Spirit should be 6 not 1, Billionaire should be 0 not 36)
 - **Wrong effects**: Item effects were made up rather than matching wiki descriptions
 
 **Before implementing ANY symbol/item:**
 1. Fetch the wiki page for that specific symbol/item
-2. Read the EXACT coin value and effects described
-3. Implement ONLY what the wiki says - no assumptions
+2. Read the EXACT description, coin value and effects described
+3. The first line of the description should be the EXACT description
+4. Implement ONLY what the wiki says - no assumptions
 
 ### Current Implementation Status (Verified Jan 2026)
 

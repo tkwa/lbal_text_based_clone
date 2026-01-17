@@ -28,8 +28,7 @@ def get_game_state(game: Game, pending_choices: list | None = None) -> dict:
                 )
 
     items_list = [
-        {"name": item.name, "description": item.description, "enabled": item.enabled}
-        for item in game.items.items
+        {"name": item.name, "description": item.description, "enabled": item.enabled} for item in game.items.items
     ]
 
     state = {
@@ -51,8 +50,7 @@ def get_game_state(game: Game, pending_choices: list | None = None) -> dict:
 
     if pending_choices:
         state["pending_choices"] = [
-            {"index": i + 1, "name": s.name, "coin_value": s.coin_value}
-            for i, s in enumerate(pending_choices)
+            {"index": i + 1, "name": s.name, "coin_value": s.coin_value} for i, s in enumerate(pending_choices)
         ]
 
     return state
@@ -66,9 +64,7 @@ class GameServer:
     waiting_for_choice: bool
     debug_mode: bool
 
-    def __init__(
-        self, seed: int | None = None, new_log: bool = False, debug_mode: bool = False
-    ) -> None:
+    def __init__(self, seed: int | None = None, new_log: bool = False, debug_mode: bool = False) -> None:
         self.game = Game(seed=seed, new_log=new_log)
         self.pending_choices = None
         self.waiting_for_choice = False
@@ -185,9 +181,7 @@ class GameServer:
                     if not isinstance(symbol, Empty) and symbol.name.lower() == target_name:
                         self.game.machine.grid[row][col] = Empty()
                         self.game.removal_tokens -= 1
-                        self.game.logger.log_action(
-                            f"REMOVE: removed {symbol.name} at ({row},{col})"
-                        )
+                        self.game.logger.log_action(f"REMOVE: removed {symbol.name} at ({row},{col})")
                         return {"state": get_game_state(self.game, self.pending_choices)}
 
             return {

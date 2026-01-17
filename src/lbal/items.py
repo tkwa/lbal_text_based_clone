@@ -51,7 +51,7 @@ class Item:
 
 @dataclass
 class BrownPepper(Item):
-    """Gives 1 coin whenever a symbol is added."""
+    """Gives 1 whenever a symbol is added."""
 
     name: str = "Brown Pepper"
     description: str = "Gives 1 coin whenever a symbol is added."
@@ -63,7 +63,7 @@ class BrownPepper(Item):
 
 @dataclass
 class Horseshoe(Item):
-    """Gives 2 coins per spin."""
+    """Gives 2."""
 
     name: str = "Horseshoe"
     description: str = "Gives 2 coins."
@@ -75,7 +75,7 @@ class Horseshoe(Item):
 
 @dataclass
 class PoolBall(Item):
-    """Gives 1 coin per spin."""
+    """Gives 1."""
 
     name: str = "Pool Ball"
     description: str = "Gives 1 coin."
@@ -87,7 +87,7 @@ class PoolBall(Item):
 
 @dataclass
 class BowlingBall(Item):
-    """Gives 3 coins per spin."""
+    """Gives 3."""
 
     name: str = "Bowling Ball"
     description: str = "Gives 3 coins."
@@ -99,7 +99,7 @@ class BowlingBall(Item):
 
 @dataclass
 class BlackPepper(Item):
-    """Gives 1 coin whenever a symbol is destroyed."""
+    """Gives 1 whenever a symbol is destroyed."""
 
     name: str = "Black Pepper"
     description: str = "Gives 1 coin whenever a symbol is destroyed."
@@ -111,7 +111,7 @@ class BlackPepper(Item):
 
 @dataclass
 class ChiliPowder(Item):
-    """Gives 2 more coins for each pepper item you have."""
+    """Gives 2 more for each pepper you have."""
 
     name: str = "Chili Powder"
     description: str = "Gives 2 more for each pepper you have."
@@ -120,7 +120,7 @@ class ChiliPowder(Item):
 
 @dataclass
 class PinkPepper(Item):
-    """Gives 2 coins when you skip adding a symbol."""
+    """Gives 2 whenever you skip adding a symbol."""
 
     name: str = "Pink Pepper"
     description: str = "Gives 2 coins whenever you skip."
@@ -132,7 +132,7 @@ class PinkPepper(Item):
 
 @dataclass
 class YellowPepper(Item):
-    """Gives 2 coins if no empty slots on board."""
+    """Gives 2 if none of the symbols are Empty."""
 
     name: str = "Yellow Pepper"
     description: str = "Gives 2 coins if none of the symbols are Empty."
@@ -145,7 +145,7 @@ class YellowPepper(Item):
 
 @dataclass
 class Lemon(Item):
-    """Empty slots give 1 coin each."""
+    """Empty give 1."""
 
     name: str = "Lemon"
     description: str = "Empty slots give 1 coin."
@@ -158,7 +158,7 @@ class Lemon(Item):
 
 @dataclass
 class FourLeafClover(Item):
-    """Gives 4 coins per spin."""
+    """Gives 4."""
 
     name: str = "Four-leaf Clover"
     description: str = "Gives 4 coins."
@@ -170,7 +170,7 @@ class FourLeafClover(Item):
 
 @dataclass
 class Birdhouse(Item):
-    """Birds give 1 more coin."""
+    """Chick, Chicken, Crow, Dove, Goose, Owl, Robin Hood, and Magpie give 1 more."""
 
     name: str = "Birdhouse"
     description: str = "Birds give 1 more coin."
@@ -182,7 +182,7 @@ class Birdhouse(Item):
 
 @dataclass
 class PiggyBank(Item):
-    """Collects 2 coins per spin (simplified from destroy mechanic)."""
+    """Gives 2. Destroy to receive 2.5x what it has collected."""
 
     name: str = "Piggy Bank"
     description: str = "Gives 2 coins. Destroy to receive 2.5x what it has collected."
@@ -194,7 +194,7 @@ class PiggyBank(Item):
 
 @dataclass
 class HappyHour(Item):
-    """Alcohol symbols give 1 extra coin."""
+    """Beer, Champagne, Chemical Seven, Martini, and Wine give 1 more."""
 
     name: str = "Happy Hour"
     description: str = "Alcohol gives 1 more coin."
@@ -206,7 +206,8 @@ class HappyHour(Item):
 
 @dataclass
 class FruitBasket(Item):
-    """Fruit symbols give 1 extra coin."""
+    """Apple, Banana, Cherry, Coconut, Coconut Half, Orange, Peach, Pear, Strawberry, Void Fruit, and Watermelon
+    give 1 more."""
 
     name: str = "Fruit Basket"
     description: str = "Fruit gives 1 more coin."
@@ -218,7 +219,7 @@ class FruitBasket(Item):
 
 @dataclass
 class CleaningRag(Item):
-    """Gem symbols give 1 extra coin."""
+    """Amethyst, Diamond, Emerald, Pearl, Ruby, Sapphire, Shiny Pebble, and Void Stone give 1 more."""
 
     name: str = "Cleaning Rag"
     description: str = "Gems give 1 more coin."
@@ -230,7 +231,8 @@ class CleaningRag(Item):
 
 @dataclass
 class KyleTheKernite(Item):
-    """Minerals give 1 extra coin."""
+    """Amethyst, Big Ore, Coal, Diamond, Emerald, Golem, Ore, Pearl, Ruby, Sapphire, Shiny Pebble, and Void Stone
+    give 1 more."""
 
     name: str = "Kyle the Kernite"
     description: str = "Minerals give 1 more coin."
@@ -242,7 +244,7 @@ class KyleTheKernite(Item):
 
 @dataclass
 class TripleCoins(Item):
-    """Coin symbols give 3x coins."""
+    """Coin gives 3x more Coins."""
 
     name: str = "Triple Coins"
     description: str = "Coin symbols give 3x coins."
@@ -254,7 +256,7 @@ class TripleCoins(Item):
 
 @dataclass
 class PizzaTheCat(Item):
-    """Cat symbols give 1 extra coin."""
+    """Cat gives 1 more."""
 
     name: str = "Pizza the Cat"
     description: str = "Cat gives 1 more coin."
@@ -266,7 +268,7 @@ class PizzaTheCat(Item):
 
 @dataclass
 class NoriTheRabbit(Item):
-    """Rabbit symbols give 1 extra coin."""
+    """Rabbit gives 1 more."""
 
     name: str = "Nori the Rabbit"
     description: str = "Rabbit gives 1 more coin."
@@ -278,7 +280,7 @@ class NoriTheRabbit(Item):
 
 @dataclass
 class MaxwellTheBear(Item):
-    """Bear symbols give 1.5x coins."""
+    """Bear gives 1.5x more Coins."""
 
     name: str = "Maxwell the Bear"
     description: str = "Bears give 1.5x coins."
@@ -290,7 +292,7 @@ class MaxwellTheBear(Item):
 
 @dataclass
 class OswaldTheMonkey(Item):
-    """Monkey symbols give 2x coins."""
+    """Monkey gives 2x more Coins."""
 
     name: str = "Oswald the Monkey"
     description: str = "Monkeys give 2x coins."
@@ -302,7 +304,7 @@ class OswaldTheMonkey(Item):
 
 @dataclass
 class RickyTheBanana(Item):
-    """Banana symbols give 2 extra coins."""
+    """Banana gives 2 more."""
 
     name: str = "Ricky the Banana"
     description: str = "Banana gives 2 more coins."
@@ -314,7 +316,7 @@ class RickyTheBanana(Item):
 
 @dataclass
 class WantedPoster(Item):
-    """Thief symbols give 3.5x coins."""
+    """Thief gives 3.5x more Coins."""
 
     name: str = "Wanted Poster"
     description: str = "Thief gives 3.5x coins."
@@ -326,7 +328,7 @@ class WantedPoster(Item):
 
 @dataclass
 class BluePepper(Item):
-    """Gives 3 coins if at least 3 Empty symbols."""
+    """Gives 3 if at least 3 symbols are Empty."""
 
     name: str = "Blue Pepper"
     description: str = "Gives 3 if at least 3 Empty."
@@ -339,7 +341,7 @@ class BluePepper(Item):
 
 @dataclass
 class GreenPepper(Item):
-    """Gives 3 coins if at least 3 symbols are the same."""
+    """Gives 3 if at least 3 symbols are the same."""
 
     name: str = "Green Pepper"
     description: str = "Gives 3 if at least 3 same symbols."
@@ -357,7 +359,7 @@ class GreenPepper(Item):
 
 @dataclass
 class RedPepper(Item):
-    """Gives 5 coins if every symbol is different."""
+    """Gives 5 if every symbol is different."""
 
     name: str = "Red Pepper"
     description: str = "Gives 5 if every symbol different."
@@ -372,7 +374,7 @@ class RedPepper(Item):
 
 @dataclass
 class PurplePepper(Item):
-    """Gives 5 coins if 3+ adjacent same symbols."""
+    """Gives 5 if at least 3 symbols are adjacent and the same."""
 
     name: str = "Purple Pepper"
     description: str = "Gives 5 if 3+ adjacent same symbols."
@@ -381,7 +383,7 @@ class PurplePepper(Item):
 
 @dataclass
 class CyanPepper(Item):
-    """Gives 3 coins unless 3+ same symbols."""
+    """Gives 3 unless 3 or more symbols are the same."""
 
     name: str = "Cyan Pepper"
     description: str = "Gives 3 unless 3+ same symbols."
@@ -400,7 +402,7 @@ class CyanPepper(Item):
 
 @dataclass
 class GrayPepper(Item):
-    """Gives 6 coins when spending removal token."""
+    """Gives 6 whenever you spend a removal token."""
 
     name: str = "Gray Pepper"
     description: str = "Gives 6 when spending removal token."
@@ -409,7 +411,7 @@ class GrayPepper(Item):
 
 @dataclass
 class LimePepper(Item):
-    """Gives 6 coins when spending reroll token."""
+    """Gives 6 whenever you spend a reroll token."""
 
     name: str = "Lime Pepper"
     description: str = "Gives 6 when spending reroll token."
@@ -418,7 +420,7 @@ class LimePepper(Item):
 
 @dataclass
 class WhitePepper(Item):
-    """Gives 3 coins for multiples of 3 coins earned."""
+    """Gives 3 if you earned a multiple of 3."""
 
     name: str = "White Pepper"
     description: str = "Gives 3 for multiples of 3 earned."
@@ -430,7 +432,7 @@ class WhitePepper(Item):
 
 @dataclass
 class DwarvenAnvil(Item):
-    """Dwarf symbols give 2x coins."""
+    """Dwarf gives 2x more Coins."""
 
     name: str = "Dwarven Anvil"
     description: str = "Dwarf gives 2x coins."
@@ -442,7 +444,7 @@ class DwarvenAnvil(Item):
 
 @dataclass
 class JackOLantern(Item):
-    """Candy and Toddler give 2x coins."""
+    """Candy and Toddler give 2x more Coins."""
 
     name: str = "Jack-o'-lantern"
     description: str = "Candy and Toddler give 2x."
@@ -454,7 +456,7 @@ class JackOLantern(Item):
 
 @dataclass
 class MiningPick(Item):
-    """Gives 10 coins when ore destroyed."""
+    """Gives 10 whenever Ore or Big Ore is destroyed."""
 
     name: str = "Mining Pick"
     description: str = "Gives 10 when ore destroyed."
@@ -463,7 +465,7 @@ class MiningPick(Item):
 
 @dataclass
 class WateringCan(Item):
-    """Seeds 100% likely to grow and give 12 extra coins."""
+    """Seed is 100% likely to grow. Gives 12 whenever Seed grows."""
 
     name: str = "Watering Can"
     description: str = "Seeds always grow, give 12 extra."
@@ -472,7 +474,7 @@ class WateringCan(Item):
 
 @dataclass
 class TaxEvasion(Item):
-    """Symbols cost 1 less coin."""
+    """Symbols cost 1 less."""
 
     name: str = "Tax Evasion"
     description: str = "Symbols cost 1 less."
@@ -481,7 +483,7 @@ class TaxEvasion(Item):
 
 @dataclass
 class Lockpick(Item):
-    """35% chance to destroy Lockbox, Safe, Treasure Chest."""
+    """Has a 35% chance of destroying Lockbox, Safe, Treasure Chest, and Mega Chest."""
 
     name: str = "Lockpick"
     description: str = "35% destroy chests for bonus."
@@ -490,7 +492,7 @@ class Lockpick(Item):
 
 @dataclass
 class LuckyCat(Item):
-    """Better odds per Cat for rare symbols."""
+    """Rare, Very Rare, and Item are 1.3x more likely to be offered for each Cat you have."""
 
     name: str = "Lucky Cat"
     description: str = "1.3x better rare odds per Cat."
@@ -499,7 +501,7 @@ class LuckyCat(Item):
 
 @dataclass
 class QuigleyTheWolf(Item):
-    """Wolf gives 1 extra coin; dogs transform to wolves."""
+    """Wolf gives 1 more. Transforms all Dog into Wolf when acquired."""
 
     name: str = "Quigley the Wolf"
     description: str = "Wolf +1; dogs become wolves."
@@ -511,7 +513,7 @@ class QuigleyTheWolf(Item):
 
 @dataclass
 class RainCloud(Item):
-    """Rain symbols give 1 extra coin."""
+    """Rain gives 1 more."""
 
     name: str = "Rain Cloud"
     description: str = "Rain gives 1 more."
@@ -523,7 +525,7 @@ class RainCloud(Item):
 
 @dataclass
 class CursedKatana(Item):
-    """Ninja gives 2x per adjacent ninja."""
+    """Ninja gives 2x more Coins for each adjacent Ninja."""
 
     name: str = "Cursed Katana"
     description: str = "Ninja 2x per adjacent ninja."
@@ -532,7 +534,7 @@ class CursedKatana(Item):
 
 @dataclass
 class RustyGear(Item):
-    """3+ adjacent symbols give 2x coins."""
+    """If at least 3 symbols are adjacent and the same, each gives 2x more Coins."""
 
     name: str = "Rusty Gear"
     description: str = "3+ adjacent same give 2x."
@@ -541,7 +543,8 @@ class RustyGear(Item):
 
 @dataclass
 class AnthropologyDegree(Item):
-    """Person symbols give 1 extra coin."""
+    """Bartender, Bounty Hunter, Comedian, Dame, Diver, Dwarf, Farmer, General Zaroff, Geologist, Highlander,
+    Hooligan, King Midas, Miner, Mrs. Fruit, Ninja, Pirate, Thief, Toddler, and Witch give 1 more."""
 
     name: str = "Anthropology Degree"
     description: str = "Humans give 1 more."
@@ -553,7 +556,7 @@ class AnthropologyDegree(Item):
 
 @dataclass
 class ChickenCoop(Item):
-    """Egg-related symbols give 2 extra coins."""
+    """Egg, Chick, Chicken, Golden Egg, and Omelette give 2 more."""
 
     name: str = "Chicken Coop"
     description: str = "Egg symbols give 2 more."
@@ -567,7 +570,7 @@ class ChickenCoop(Item):
 
 @dataclass
 class LuckyDice(Item):
-    """Dice always roll maximum values."""
+    """Five-Sided Die, Three-Sided Die, and Gambler always roll their maximum value."""
 
     name: str = "Lucky Dice"
     description: str = "Dice always roll max."
@@ -576,7 +579,7 @@ class LuckyDice(Item):
 
 @dataclass
 class AncientLizardBlade(Item):
-    """Gives 9 coins, -1 per duplicate symbol."""
+    """Gives 9. Gives 1 less for each pair of symbols that are the same."""
 
     name: str = "Ancient Lizard Blade"
     description: str = "Gives 9, -1 per duplicate."
@@ -585,7 +588,7 @@ class AncientLizardBlade(Item):
 
 @dataclass
 class GoldenCarrot(Item):
-    """5x better rare odds; rabbits give 5x coins."""
+    """Rare, Very Rare, and Item are 5x more likely to be offered. Rabbit gives 5x more Coins."""
 
     name: str = "Golden Carrot"
     description: str = "5x rare odds; Rabbit 5x."
@@ -597,7 +600,7 @@ class GoldenCarrot(Item):
 
 @dataclass
 class Copycat(Item):
-    """Cat symbols become wildcards."""
+    """Cat behaves like Wildcard."""
 
     name: str = "Copycat"
     description: str = "Cats become wildcards."
@@ -606,7 +609,7 @@ class Copycat(Item):
 
 @dataclass
 class Recycling(Item):
-    """Gain reroll token each spin."""
+    """Gives 1 Reroll Token each spin."""
 
     name: str = "Recycling"
     description: str = "Gain reroll token each spin."
@@ -618,7 +621,7 @@ class Recycling(Item):
 
 @dataclass
 class BlackCat(Item):
-    """Gives 9 on multiples of 13; Cat gives 2x."""
+    """Gives 9 if you earned a multiple of 13. Cat gives 2x more Coins."""
 
     name: str = "Black Cat"
     description: str = "Gives 9 on multiples of 13; Cat 2x."
@@ -630,7 +633,7 @@ class BlackCat(Item):
 
 @dataclass
 class EggCarton(Item):
-    """Collects eggs for 1 coin each (max 6)."""
+    """Collects Eggs. Gives 1 for each Egg collected. Destroy to receive 5x what it has collected."""
 
     name: str = "Egg Carton"
     description: str = "Collects eggs for 1 each (max 6)."
@@ -639,7 +642,8 @@ class EggCarton(Item):
 
 @dataclass
 class HolyWater(Item):
-    """Hexes lose negative effects and give +1."""
+    """Hex of Destruction, Hex of Draining, Hex of Emptiness, Hex of Hoarding, Hex of Midas, Hex of Tedium, and
+    Hex of Thievery lose their negative effects. Hexes give 1 more."""
 
     name: str = "Holy Water"
     description: str = "Hexes lose negatives, give +1."
@@ -648,7 +652,8 @@ class HolyWater(Item):
 
 @dataclass
 class ComfyPillow(Item):
-    """Last spin: skip for guaranteed Rare+ item."""
+    """You may skip the last spin before paying rent. If you do, you are guaranteed to be offered a Rare symbol
+    or better."""
 
     name: str = "Comfy Pillow"
     description: str = "Skip last spin for Rare+ item."
@@ -657,7 +662,7 @@ class ComfyPillow(Item):
 
 @dataclass
 class Quiver(Item):
-    """Arrows select two random directions."""
+    """Bronze Arrow, Silver Arrow, and Golden Arrow point in 2 directions."""
 
     name: str = "Quiver"
     description: str = "Arrows hit two directions."
@@ -666,7 +671,7 @@ class Quiver(Item):
 
 @dataclass
 class TreasureMap(Item):
-    """Destroy after 20 spins to add Key + Chest."""
+    """Destroys itself after 20 spins. Adds Key and Treasure Chest when destroyed."""
 
     name: str = "Treasure Map"
     description: str = "Destroy after 20 spins for Key + Chest."
@@ -675,7 +680,7 @@ class TreasureMap(Item):
 
 @dataclass
 class Fertilizer(Item):
-    """Seeds 30% more likely to grow."""
+    """Seed is 30% more likely to grow."""
 
     name: str = "Fertilizer"
     description: str = "Seeds 30% more likely to grow."
@@ -684,7 +689,7 @@ class Fertilizer(Item):
 
 @dataclass
 class CoinOnAString(Item):
-    """Gives 1/spin; removes Coins for 3 each beforehand."""
+    """Gives 1. Before giving Coins, destroys all Coin for 3 each."""
 
     name: str = "Coin on a String"
     description: str = "Gives 1; removes Coins for 3 each."
@@ -696,7 +701,7 @@ class CoinOnAString(Item):
 
 @dataclass
 class Sunglasses(Item):
-    """Gives 1 if 3+ removal tokens."""
+    """Gives 1 if you have at least 3 Removal Tokens."""
 
     name: str = "Sunglasses"
     description: str = "Gives 1 if 3+ removal tokens."
@@ -705,7 +710,8 @@ class Sunglasses(Item):
 
 @dataclass
 class OilCan(Item):
-    """Re-spin column for 2x every 5 spins."""
+    """Every 5 spins, randomly select a column. Each symbol in that column gives 2x more Coins after re-spinning
+    its position."""
 
     name: str = "Oil Can"
     description: str = "Re-spin column for 2x every 5 spins."
@@ -714,7 +720,7 @@ class OilCan(Item):
 
 @dataclass
 class Protractor(Item):
-    """Corners adjacent to all symbols every 3 spins."""
+    """Every 3 spins, symbols in the corners are adjacent to all other symbols."""
 
     name: str = "Protractor"
     description: str = "Corners adjacent to all every 3 spins."
@@ -723,7 +729,7 @@ class Protractor(Item):
 
 @dataclass
 class Telescope(Item):
-    """Corners adjacent to all symbols every 2 spins."""
+    """Every 2 spins, symbols in the corners are adjacent to all other symbols."""
 
     name: str = "Telescope"
     description: str = "Corners adjacent to all every 2 spins."
@@ -732,7 +738,7 @@ class Telescope(Item):
 
 @dataclass
 class SwappingDevice(Item):
-    """Random symbol swap each spin."""
+    """Swaps the positions of 2 random symbols after spinning."""
 
     name: str = "Swapping Device"
     description: str = "Random symbol swap each spin."
@@ -741,7 +747,7 @@ class SwappingDevice(Item):
 
 @dataclass
 class CardboardBox(Item):
-    """Gives 1 removal token every 9 spins."""
+    """Gives 1 Removal Token every 9 spins."""
 
     name: str = "Cardboard Box"
     description: str = "Gives 1 removal token every 9 spins."
@@ -758,7 +764,7 @@ class CardboardBox(Item):
 
 @dataclass
 class VoidParty(Item):
-    """Void symbols give +2."""
+    """Void Creature, Void Fruit, and Void Stone give 2 more."""
 
     name: str = "Void Party"
     description: str = "Void gives +2."
@@ -770,7 +776,7 @@ class VoidParty(Item):
 
 @dataclass
 class CheckeredFlag(Item):
-    """Robin Hood/Magpie/Sloth/Snail/Turtle/Owl take 1 less spin."""
+    """Robin Hood, Magpie, Sloth, Snail, Turtle, Crow, and Owl take 1 less spin to give Coins."""
 
     name: str = "Checkered Flag"
     description: str = "Countdown symbols take 1 less spin."
@@ -779,7 +785,7 @@ class CheckeredFlag(Item):
 
 @dataclass
 class BoosterPack(Item):
-    """Destroy for 4 Common, 3 Uncommon, 1 Rare symbols."""
+    """Destroy to choose from 4 Common, 3 Uncommon, and 1 Rare symbol."""
 
     name: str = "Booster Pack"
     description: str = "Destroy for symbol choice pool."
@@ -788,7 +794,7 @@ class BoosterPack(Item):
 
 @dataclass
 class XRayMachine(Item):
-    """Ore and Big Ore will only add Rare or better symbols."""
+    """Ore and Big Ore will only add Rare gems or better."""
 
     name: str = "X-ray Machine"
     description: str = "Ore and Big Ore only add Rare+ gems."

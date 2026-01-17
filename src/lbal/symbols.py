@@ -34,7 +34,7 @@ class Empty(Symbol):
 
 @dataclass
 class Coin(Symbol):
-    """Coin symbol - the basic money-making symbol."""
+    """Gives 1."""
 
     name: str = "Coin"
     coin_value: int = 1
@@ -43,7 +43,7 @@ class Coin(Symbol):
 
 @dataclass
 class Cherry(Symbol):
-    """Cherry - a fruit that Farmer can boost."""
+    """Gives 1."""
 
     name: str = "Cherry"
     coin_value: int = 1
@@ -53,7 +53,7 @@ class Cherry(Symbol):
 
 @dataclass
 class Pearl(Symbol):
-    """Pearl - a mineral with no special effect."""
+    """Gives 1."""
 
     name: str = "Pearl"
     coin_value: int = 1
@@ -63,7 +63,7 @@ class Pearl(Symbol):
 
 @dataclass
 class Flower(Symbol):
-    """Flower - Farmer can boost it."""
+    """Gives 1."""
 
     name: str = "Flower"
     coin_value: int = 1
@@ -73,7 +73,7 @@ class Flower(Symbol):
 
 @dataclass
 class Cat(Symbol):
-    """Cat - destroys adjacent Milk for 9 coins each."""
+    """Destroys adjacent Milk. Gives 9 for each Milk destroyed."""
 
     name: str = "Cat"
     coin_value: int = 1
@@ -86,7 +86,9 @@ class Cat(Symbol):
 
 @dataclass
 class Farmer(Symbol):
-    """Farmer - adjacent farmer_boost symbols give 2x coins."""
+    """Adjacent Void Fruit, Banana, Cheese, Cherry, Chick, Coconut, Seed, Egg, Flower, Milk, Pear, Chicken, Orange,
+    Peach, Strawberry, Golden Egg, Cow, Apple, and Watermelon give 2x more coins. Adjacent Seed are 50% more likely
+    to grow."""
 
     name: str = "Farmer"
     coin_value: int = 2
@@ -99,7 +101,7 @@ class Farmer(Symbol):
 
 @dataclass
 class Anchor(Symbol):
-    """Anchor - gives +4 more when in a corner."""
+    """Gives 1 every spin, and gives an additional 4 when in a corner."""
 
     name: str = "Anchor"
     coin_value: int = 1
@@ -109,7 +111,7 @@ class Anchor(Symbol):
 
 @dataclass
 class Milk(Symbol):
-    """Milk - destroyed by adjacent Cat for bonus coins."""
+    """Gives 1."""
 
     name: str = "Milk"
     coin_value: int = 1
@@ -119,7 +121,7 @@ class Milk(Symbol):
 
 @dataclass
 class Cheese(Symbol):
-    """Cheese - basic food symbol."""
+    """Gives 1."""
 
     name: str = "Cheese"
     coin_value: int = 1
@@ -129,7 +131,7 @@ class Cheese(Symbol):
 
 @dataclass
 class Wine(Symbol):
-    """Wine - gives +1 permanently after paying 8 times."""
+    """Permanently gives 1 more after giving 8 times."""
 
     name: str = "Wine"
     coin_value: int = 2
@@ -139,7 +141,7 @@ class Wine(Symbol):
 
 @dataclass
 class Crab(Symbol):
-    """Crab - gives +3 for each other Crab in the same row."""
+    """Gives 1, plus 3 for each other Crab in the same horizontal line on the slot machine."""
 
     name: str = "Crab"
     coin_value: int = 1
@@ -149,7 +151,8 @@ class Crab(Symbol):
 
 @dataclass
 class Bee(Symbol):
-    """Bee - doubles adjacent Flower, Beehive, and Honey."""
+    """Adjacent Flower, Beehive, and Honey give 2x more coins. Gives 1 more for each adjacent Flower, Beehive,
+    or Honey."""
 
     name: str = "Bee"
     coin_value: int = 1
@@ -159,7 +162,7 @@ class Bee(Symbol):
 
 @dataclass
 class Banana(Symbol):
-    """Banana - adds Banana Peel when destroyed."""
+    """Adds Banana Peel when destroyed."""
 
     name: str = "Banana"
     coin_value: int = 1
@@ -169,7 +172,7 @@ class Banana(Symbol):
 
 @dataclass
 class Oyster(Symbol):
-    """Oyster - gives bonus coins, can produce Pearl."""
+    """Has a 20% chance of adding Pearl. Adds Pearl when removed."""
 
     name: str = "Oyster"
     coin_value: int = 1
@@ -179,7 +182,8 @@ class Oyster(Symbol):
 
 @dataclass
 class Seed(Symbol):
-    """Seed - can grow into Flower."""
+    """Has a 25% chance to grow into Void Fruit, Banana, Cherry, Coconut, Flower, Pear, Orange, Peach, Apple,
+    Strawberry, or Watermelon."""
 
     name: str = "Seed"
     coin_value: int = 1
@@ -189,7 +193,7 @@ class Seed(Symbol):
 
 @dataclass
 class Apple(Symbol):
-    """Apple (Rare) - a valuable fruit."""
+    """Gives 3."""
 
     name: str = "Apple"
     coin_value: int = 3
@@ -199,7 +203,7 @@ class Apple(Symbol):
 
 @dataclass
 class Orange(Symbol):
-    """Orange (Uncommon) - a fruit worth 2 coins."""
+    """Gives 2."""
 
     name: str = "Orange"
     coin_value: int = 2
@@ -209,7 +213,7 @@ class Orange(Symbol):
 
 @dataclass
 class Coconut(Symbol):
-    """Coconut (Uncommon) - adds 2 Coconut Half when destroyed."""
+    """Adds 2 Coconut Half when destroyed."""
 
     name: str = "Coconut"
     coin_value: int = 1
@@ -219,7 +223,7 @@ class Coconut(Symbol):
 
 @dataclass
 class Dog(Symbol):
-    """Dog - gives +2 if adjacent to human symbols."""
+    """Gives 2 more coins if adjacent to a Human (excluding Billionaire)."""
 
     name: str = "Dog"
     coin_value: int = 1
@@ -229,7 +233,7 @@ class Dog(Symbol):
 
 @dataclass
 class Mouse(Symbol):
-    """Mouse - destroys adjacent Cheese for 20 coins each."""
+    """Destroys adjacent Cheese. Gives 20 per Cheese destroyed."""
 
     name: str = "Mouse"
     coin_value: int = 1
@@ -239,7 +243,8 @@ class Mouse(Symbol):
 
 @dataclass
 class Monkey(Symbol):
-    """Monkey - destroys adjacent Banana/Coconut for 6x their value."""
+    """Destroys adjacent Banana, Coconut, and Coconut Half. Gives coin equal to 6x the value of symbols destroyed
+    this way."""
 
     name: str = "Monkey"
     coin_value: int = 1
@@ -249,7 +254,7 @@ class Monkey(Symbol):
 
 @dataclass
 class Bear(Symbol):
-    """Bear - destroys adjacent Honey for 40 coins each."""
+    """Destroys adjacent Honey. Gives 40 for each Honey destroyed."""
 
     name: str = "Bear"
     coin_value: int = 2
@@ -259,7 +264,7 @@ class Bear(Symbol):
 
 @dataclass
 class Honey(Symbol):
-    """Honey - destroyed by Bear for 40 coins."""
+    """Gives 3."""
 
     name: str = "Honey"
     coin_value: int = 1
@@ -269,7 +274,7 @@ class Honey(Symbol):
 
 @dataclass
 class Toddler(Symbol):
-    """Toddler - destroys adjacent sweets for 6 coins each."""
+    """Destroys adjacent Candy, Piñata and Bubble. Gives 6 for each Candy, Piñata and Bubble destroyed."""
 
     name: str = "Toddler"
     coin_value: int = 1
@@ -279,7 +284,8 @@ class Toddler(Symbol):
 
 @dataclass
 class Dame(Symbol):
-    """Dame - adjacent gems give 2x coins."""
+    """Adjacent Void Stone, Amethyst, Pearl, Shiny Pebble, Sapphire, Emerald, Ruby, and Diamond give 2x more coins.
+    Destroys adjacent Martini, giving 40 coins for each Martini destroyed."""
 
     name: str = "Dame"
     coin_value: int = 2
@@ -289,7 +295,7 @@ class Dame(Symbol):
 
 @dataclass
 class Dwarf(Symbol):
-    """Dwarf - destroys adjacent Beer/Wine for 10x their value."""
+    """Destroys adjacent Beer and Wine. Gives equal to 10x the value of symbols destroyed this way."""
 
     name: str = "Dwarf"
     coin_value: int = 1
@@ -299,7 +305,7 @@ class Dwarf(Symbol):
 
 @dataclass
 class Beer(Symbol):
-    """Beer - destroyed by Dwarf for 10x value."""
+    """Gives 1."""
 
     name: str = "Beer"
     coin_value: int = 1
@@ -309,7 +315,7 @@ class Beer(Symbol):
 
 @dataclass
 class Miner(Symbol):
-    """Miner - destroys adjacent Ore for 20 coins each."""
+    """Destroys adjacent Ore and Big Ore. Gives 20 for each Ore and Big Ore destroyed."""
 
     name: str = "Miner"
     coin_value: int = 1
@@ -319,7 +325,7 @@ class Miner(Symbol):
 
 @dataclass
 class Ore(Symbol):
-    """Ore - destroyed by Miner, adds gem when destroyed."""
+    """Adds Void Stone, Amethyst, Pearl, Shiny Pebble, Sapphire, Emerald, Ruby, or Diamond when destroyed."""
 
     name: str = "Ore"
     coin_value: int = 1
@@ -329,7 +335,7 @@ class Ore(Symbol):
 
 @dataclass
 class Thief(Symbol):
-    """Thief - costs 1 coin, gives more when destroyed."""
+    """Gives ? when destroyed. '?' increases by 4 each spin."""
 
     name: str = "Thief"
     coin_value: int = -1
@@ -339,7 +345,8 @@ class Thief(Symbol):
 
 @dataclass
 class Key(Symbol):
-    """Key - destroys adjacent containers, then destroys itself."""
+    """Destroys adjacent Lockbox, Safe, Treasure Chest, and Mega Chest, and then destroys itself after the
+    previous effect happens."""
 
     name: str = "Key"
     coin_value: int = 1
@@ -349,7 +356,7 @@ class Key(Symbol):
 
 @dataclass
 class Lockbox(Symbol):
-    """Lockbox - gives 15 coins when destroyed."""
+    """Gives 15 when destroyed."""
 
     name: str = "Lockbox"
     coin_value: int = 1
@@ -359,7 +366,7 @@ class Lockbox(Symbol):
 
 @dataclass
 class Safe(Symbol):
-    """Safe - gives 30 coins when destroyed."""
+    """Gives 30 when destroyed."""
 
     name: str = "Safe"
     coin_value: int = 1
@@ -369,7 +376,7 @@ class Safe(Symbol):
 
 @dataclass
 class TreasureChest(Symbol):
-    """Treasure Chest - gives 50 coins when destroyed."""
+    """Gives 50 when destroyed."""
 
     name: str = "Treasure Chest"
     coin_value: int = 2
@@ -379,7 +386,7 @@ class TreasureChest(Symbol):
 
 @dataclass
 class Goldfish(Symbol):
-    """Goldfish - destroys adjacent Bubble for 15 coins each."""
+    """Destroys adjacent Bubble. Gives 15 for each Bubble destroyed."""
 
     name: str = "Goldfish"
     coin_value: int = 1
@@ -389,7 +396,7 @@ class Goldfish(Symbol):
 
 @dataclass
 class Bubble(Symbol):
-    """Bubble - destroyed by Goldfish, self-destructs after 3 pays."""
+    """Destroys itself after giving 2 coins 3 times."""
 
     name: str = "Bubble"
     coin_value: int = 2
@@ -400,7 +407,7 @@ class Bubble(Symbol):
 
 @dataclass
 class Candy(Symbol):
-    """Candy - destroyed by Toddler for 6 coins."""
+    """Gives 1."""
 
     name: str = "Candy"
     coin_value: int = 1
@@ -410,7 +417,7 @@ class Candy(Symbol):
 
 @dataclass
 class Present(Symbol):
-    """Present - destroyed by Toddler for 6 coins."""
+    """Destroys itself after 12 spins. Gives 10 when destroyed."""
 
     name: str = "Present"
     coin_value: int = 1
@@ -420,7 +427,7 @@ class Present(Symbol):
 
 @dataclass
 class Ruby(Symbol):
-    """Ruby - valuable gem."""
+    """Gives 1 more if there are at least 2 Rubies."""
 
     name: str = "Ruby"
     coin_value: int = 3
@@ -430,7 +437,7 @@ class Ruby(Symbol):
 
 @dataclass
 class Sapphire(Symbol):
-    """Sapphire - gives 2 per spin."""
+    """Gives 2."""
 
     name: str = "Sapphire"
     coin_value: int = 2
@@ -440,7 +447,7 @@ class Sapphire(Symbol):
 
 @dataclass
 class Emerald(Symbol):
-    """Emerald - valuable gem."""
+    """Gives 1 more if there are at least 2 Emerald."""
 
     name: str = "Emerald"
     coin_value: int = 3
@@ -450,7 +457,7 @@ class Emerald(Symbol):
 
 @dataclass
 class Diamond(Symbol):
-    """Diamond - most valuable gem."""
+    """Gives 1 more for each other Diamond."""
 
     name: str = "Diamond"
     coin_value: int = 5
@@ -460,7 +467,7 @@ class Diamond(Symbol):
 
 @dataclass
 class Amethyst(Symbol):
-    """Amethyst - permanently gives +1 when boosted by other symbols."""
+    """Whenever another symbol makes this symbol give additional Coin, this symbol permanently gives Coin 1 more."""
 
     name: str = "Amethyst"
     coin_value: int = 1
@@ -473,7 +480,7 @@ class Amethyst(Symbol):
 
 @dataclass
 class Crow(Symbol):
-    """Crow - gives 2 coins but -1 every 4th spin."""
+    """Gives 2 every time it is rolled, but gives -1 instead every 4th spin."""
 
     name: str = "Crow"
     coin_value: int = 2
@@ -483,7 +490,7 @@ class Crow(Symbol):
 
 @dataclass
 class Chick(Symbol):
-    """Chick - 10% chance to grow into Chicken."""
+    """Has a 10% chance to grow into Chicken."""
 
     name: str = "Chick"
     coin_value: int = 1
@@ -493,7 +500,7 @@ class Chick(Symbol):
 
 @dataclass
 class Chicken(Symbol):
-    """Chicken - produces Egg when destroyed."""
+    """Has a 5% chance of adding Egg. Has a 1% chance of adding Golden Egg."""
 
     name: str = "Chicken"
     coin_value: int = 2
@@ -503,7 +510,7 @@ class Chicken(Symbol):
 
 @dataclass
 class Egg(Symbol):
-    """Egg - 10% chance to hatch into Chick."""
+    """Has a 10% chance to transform into Chick."""
 
     name: str = "Egg"
     coin_value: int = 1
@@ -513,7 +520,7 @@ class Egg(Symbol):
 
 @dataclass
 class Owl(Symbol):
-    """Owl - gives 1 coin every spin and another 1 every 3 spins."""
+    """Gives Coin 1 every 3 spins."""
 
     name: str = "Owl"
     coin_value: int = 1
@@ -523,7 +530,8 @@ class Owl(Symbol):
 
 @dataclass
 class RobinHood(Symbol):
-    """Robin Hood - costs 4/spin, gives 25 every 4 spins, destroys Billionaire/Target/Apple."""
+    """Gives 25 every 4 spins. Adjacent Thief, Bronze Arrow, Golden Arrow, and Silver Arrow give 3 more. Destroys
+    adjacent Billionaire, Target, and Apple. Gives 15 for each symbol destroyed."""
 
     name: str = "Robin Hood"
     coin_value: int = -4
@@ -536,7 +544,7 @@ class RobinHood(Symbol):
 
 @dataclass
 class RemovalCapsule(Symbol):
-    """Removal Capsule - grants 1 removal token when added, then disappears."""
+    """Destroys itself. Gives 1 Removal Token when destroyed."""
 
     name: str = "Removal Capsule"
     coin_value: int = 0
@@ -546,7 +554,7 @@ class RemovalCapsule(Symbol):
 
 @dataclass
 class RerollCapsule(Symbol):
-    """Reroll Capsule - grants 1 reroll token when added, then disappears."""
+    """Destroys itself. Gives 1 Reroll Token when destroyed."""
 
     name: str = "Reroll Capsule"
     coin_value: int = 0
@@ -556,7 +564,7 @@ class RerollCapsule(Symbol):
 
 @dataclass
 class Coal(Symbol):
-    """Coal - transforms into Diamond after 20 spins."""
+    """Transforms into Diamond after 20 spins."""
 
     name: str = "Coal"
     coin_value: int = 0
@@ -567,7 +575,7 @@ class Coal(Symbol):
 
 @dataclass
 class Clubs(Symbol):
-    """Clubs - +1 per adjacent Clubs/Spades, +1 if 3+ suits on board."""
+    """Adjacent Clubs and Spades give 1 more. Gives 1 more if there at least 3 Clubs, Diamonds, Hearts, or Spades."""
 
     name: str = "Clubs"
     coin_value: int = 1
@@ -577,7 +585,7 @@ class Clubs(Symbol):
 
 @dataclass
 class Spades(Symbol):
-    """Spades - +1 per adjacent Clubs/Spades, +1 if 3+ suits on board."""
+    """Adjacent Spades and Clubs give 1 more. Gives 1 more if there at least 3 Clubs, Diamonds, Hearts, or Spades."""
 
     name: str = "Spades"
     coin_value: int = 1
@@ -587,7 +595,7 @@ class Spades(Symbol):
 
 @dataclass
 class Hearts(Symbol):
-    """Hearts - +1 per adjacent Hearts/Diamonds, +1 if 3+ suits on board."""
+    """Adjacent Hearts and Diamonds give 1 more. Gives 1 more if there at least 3 Clubs, Diamonds, Hearts, or Spades."""
 
     name: str = "Hearts"
     coin_value: int = 1
@@ -597,7 +605,7 @@ class Hearts(Symbol):
 
 @dataclass
 class CardDiamonds(Symbol):
-    """Diamonds card - +1 per adjacent Hearts/Diamonds, +1 if 3+ suits on board."""
+    """Adjacent Hearts and Diamonds give 1 more. Gives 1 more if there at least 3 Clubs, Diamonds, Hearts, or Spades."""
 
     name: str = "Diamonds"
     coin_value: int = 1
@@ -607,7 +615,7 @@ class CardDiamonds(Symbol):
 
 @dataclass
 class Golem(Symbol):
-    """Golem - creates 5 Ore after 5 spins."""
+    """Destroys itself after 5 spins. Adds 5 ore when destroyed."""
 
     name: str = "Golem"
     coin_value: int = 0
@@ -617,7 +625,7 @@ class Golem(Symbol):
 
 @dataclass
 class BigOre(Symbol):
-    """Big Ore - adds 2 random gems when destroyed."""
+    """Adds 2 Void Stone, Amethyst, Pearl, Shiny Pebble, Sapphire, Emerald, Ruby, or Diamond when destroyed."""
 
     name: str = "Big Ore"
     coin_value: int = 2
@@ -627,7 +635,7 @@ class BigOre(Symbol):
 
 @dataclass
 class Cultist(Symbol):
-    """Cultist - scales in value with other Cultists."""
+    """Gives 1 more for each other Cultist. Gives 1 more if there are at least 3 Cultist."""
 
     name: str = "Cultist"
     coin_value: int = 0
@@ -637,7 +645,7 @@ class Cultist(Symbol):
 
 @dataclass
 class Dud(Symbol):
-    """Dud - destroys itself after 33 spins."""
+    """Destroys itself after 33 spins. Cannot be removed."""
 
     name: str = "Dud"
     coin_value: int = 0
@@ -648,7 +656,8 @@ class Dud(Symbol):
 
 @dataclass
 class Witch(Symbol):
-    """Witch - gives 2 coins."""
+    """Adjacent Cat, Owl, Crow, Apple, Hex of Destruction, Hex of Draining, Hex of Emptiness, Hex of Hoarding,
+    Hex of Midas, Hex of Tedium, Hex of Thievery, Eldritch Creature, and Spirit give 2x more Coin."""
 
     name: str = "Witch"
     coin_value: int = 2
@@ -658,7 +667,8 @@ class Witch(Symbol):
 
 @dataclass
 class Pirate(Symbol):
-    """Pirate - gives 2 coins."""
+    """Destroys adjacent Anchor, Beer, Coin, Lockbox, Safe, Orange, Treasure Chest, and Mega Chest. Permanently
+    gives 1 for each symbol destroyed."""
 
     name: str = "Pirate"
     coin_value: int = 2
@@ -668,7 +678,7 @@ class Pirate(Symbol):
 
 @dataclass
 class Spirit(Symbol):
-    """Spirit - gives 6, destroys self after 4 payouts."""
+    """Destroys itself after giving 4 times."""
 
     name: str = "Spirit"
     coin_value: int = 6
@@ -679,7 +689,7 @@ class Spirit(Symbol):
 
 @dataclass
 class Sun(Symbol):
-    """Sun - adjacent symbols give 3x more."""
+    """Adjacent Flower give 5x more Coins. Adjacent Seed are 50% more likely to grow."""
 
     name: str = "Sun"
     coin_value: int = 3
@@ -689,7 +699,7 @@ class Sun(Symbol):
 
 @dataclass
 class Moon(Symbol):
-    """Moon - adjacent Owl/Rabbit/Wolf give 3x more."""
+    """Adjacent Owl, Rabbit, and Wolf give 3x more Coins. Adds 3 Cheese when destroyed."""
 
     name: str = "Moon"
     coin_value: int = 3
@@ -699,7 +709,7 @@ class Moon(Symbol):
 
 @dataclass
 class Wolf(Symbol):
-    """Wolf - gives 2 coins."""
+    """Gives 2 Coins."""
 
     name: str = "Wolf"
     coin_value: int = 2
@@ -709,7 +719,7 @@ class Wolf(Symbol):
 
 @dataclass
 class Rabbit(Symbol):
-    """Rabbit - gives 1 coin."""
+    """Permanently gives 2 more after giving 1 ten times."""
 
     name: str = "Rabbit"
     coin_value: int = 1
@@ -719,7 +729,7 @@ class Rabbit(Symbol):
 
 @dataclass
 class Turtle(Symbol):
-    """Turtle - gives 1 coin."""
+    """Gives 4 every 3 spins."""
 
     name: str = "Turtle"
     coin_value: int = 1
@@ -729,7 +739,7 @@ class Turtle(Symbol):
 
 @dataclass
 class Snail(Symbol):
-    """Snail - gives 1 coin."""
+    """Gives 0, but it gives 5 every 4 spins."""
 
     name: str = "Snail"
     coin_value: int = 1
@@ -739,7 +749,7 @@ class Snail(Symbol):
 
 @dataclass
 class Watermelon(Symbol):
-    """Watermelon - gives +1 per other Watermelon."""
+    """Gives 1 more for each other Watermelon."""
 
     name: str = "Watermelon"
     coin_value: int = 4
@@ -749,7 +759,7 @@ class Watermelon(Symbol):
 
 @dataclass
 class Beehive(Symbol):
-    """Beehive - 10% chance to add Honey each spin."""
+    """Has a 10% chance of adding Honey."""
 
     name: str = "Beehive"
     coin_value: int = 3
@@ -759,7 +769,7 @@ class Beehive(Symbol):
 
 @dataclass
 class Bartender(Symbol):
-    """Bartender - 10% chance to add alcohol symbol each spin."""
+    """Has a 10% chance of adding Chemical Seven, Beer, Wine, or Martini."""
 
     name: str = "Bartender"
     coin_value: int = 3
@@ -769,7 +779,7 @@ class Bartender(Symbol):
 
 @dataclass
 class Martini(Symbol):
-    """Martini - an alcohol symbol."""
+    """Gives 3 Coins."""
 
     name: str = "Martini"
     coin_value: int = 2
@@ -779,7 +789,7 @@ class Martini(Symbol):
 
 @dataclass
 class ChemicalSeven(Symbol):
-    """Chemical Seven - gives 7 when destroyed, adds Lucky Seven item."""
+    """Destroys itself. Gives 7 and adds 1 Lucky Seven item when destroyed."""
 
     name: str = "Chemical Seven"
     coin_value: int = 0
@@ -789,7 +799,8 @@ class ChemicalSeven(Symbol):
 
 @dataclass
 class Geologist(Symbol):
-    """Geologist - destroys adjacent ores/low gems, +1 per destroy."""
+    """Destroys adjacent Big Ore, Ore, Pearl, Shiny Pebble, and Sapphire. Permanently gives 1 for each symbol
+    destroyed."""
 
     name: str = "Geologist"
     coin_value: int = 2
@@ -799,7 +810,8 @@ class Geologist(Symbol):
 
 @dataclass
 class Highlander(Symbol):
-    """Highlander - gives 6, only one can ever exist."""
+    """There can only be one. Cannot be destroyed. If you would add Highlander while you have Highlander, gain 77
+    instead."""
 
     name: str = "Highlander"
     coin_value: int = 6
@@ -809,7 +821,7 @@ class Highlander(Symbol):
 
 @dataclass
 class Wildcard(Symbol):
-    """Wildcard - gives coins equal to highest adjacent symbol."""
+    """Gives the base values of each symbol adjacent to it, excluding Empty."""
 
     name: str = "Wildcard"
     coin_value: int = 0
@@ -819,7 +831,7 @@ class Wildcard(Symbol):
 
 @dataclass
 class Ninja(Symbol):
-    """Ninja - gives 1 coin, can synergize with Mouse."""
+    """Destroys a random Toddler, Snail, Turtle, or Mouse. Gives 5 for each symbol destroyed."""
 
     name: str = "Ninja"
     coin_value: int = 1
@@ -829,7 +841,7 @@ class Ninja(Symbol):
 
 @dataclass
 class Billionaire(Symbol):
-    """Billionaire - gives 39 when destroyed."""
+    """Gives 39 when destroyed."""
 
     name: str = "Billionaire"
     coin_value: int = 0
@@ -839,7 +851,7 @@ class Billionaire(Symbol):
 
 @dataclass
 class BountyHunter(Symbol):
-    """Bounty Hunter - destroys adjacent Thieves for 20 each."""
+    """Destroys adjacent Thief. Gives 20 for each Thief destroyed."""
 
     name: str = "Bounty Hunter"
     coin_value: int = 1
@@ -849,7 +861,7 @@ class BountyHunter(Symbol):
 
 @dataclass
 class Comedian(Symbol):
-    """Comedian - adjacent Banana/Dog/Monkey/Toddler/Joker give 3x."""
+    """Adjacent Banana, Banana Peel, Dog, Monkey, Toddler, and Joker give 3x more Coins."""
 
     name: str = "Comedian"
     coin_value: int = 3
@@ -859,7 +871,7 @@ class Comedian(Symbol):
 
 @dataclass
 class Urn(Symbol):
-    """Urn - gives coins."""
+    """Adds 1 Spirit when destroyed."""
 
     name: str = "Urn"
     coin_value: int = 1
@@ -869,7 +881,7 @@ class Urn(Symbol):
 
 @dataclass
 class BigUrn(Symbol):
-    """Big Urn - gives coins."""
+    """Adds 3 Spirits when destroyed."""
 
     name: str = "Big Urn"
     coin_value: int = 2
@@ -879,7 +891,7 @@ class BigUrn(Symbol):
 
 @dataclass
 class Pear(Symbol):
-    """Pear - permanently gains +1 when boosted by other symbols."""
+    """Whenever another symbol makes this symbol give additional Coins, this symbol permanently gives 1 more."""
 
     name: str = "Pear"
     coin_value: int = 1
@@ -889,7 +901,7 @@ class Pear(Symbol):
 
 @dataclass
 class Peach(Symbol):
-    """Peach - adds Seed when destroyed."""
+    """Adds 2 Seed when destroyed."""
 
     name: str = "Peach"
     coin_value: int = 2
@@ -899,7 +911,7 @@ class Peach(Symbol):
 
 @dataclass
 class Strawberry(Symbol):
-    """Strawberry - gives +1 if 2+ Strawberries on board."""
+    """Gives 1 more if there are at least 2 Strawberry."""
 
     name: str = "Strawberry"
     coin_value: int = 3
@@ -909,7 +921,7 @@ class Strawberry(Symbol):
 
 @dataclass
 class VoidFruit(Symbol):
-    """Void Fruit - adjacent Empty give +1, gives 8 when destroyed."""
+    """Adjacent Empty spaces give 1. Gives 8 when destroyed."""
 
     name: str = "Void Fruit"
     coin_value: int = 0
@@ -919,7 +931,7 @@ class VoidFruit(Symbol):
 
 @dataclass
 class VoidStone(Symbol):
-    """Void Stone - adjacent Empty give +1, gives 8 when destroyed."""
+    """Adjacent Empty spaces give 1. Gives 8 when destroyed."""
 
     name: str = "Void Stone"
     coin_value: int = 0
@@ -929,7 +941,7 @@ class VoidStone(Symbol):
 
 @dataclass
 class ShinyPebble(Symbol):
-    """Shiny Pebble - a small gem."""
+    """Gives 1."""
 
     name: str = "Shiny Pebble"
     coin_value: int = 1
@@ -939,7 +951,7 @@ class ShinyPebble(Symbol):
 
 @dataclass
 class Cow(Symbol):
-    """Cow - produces Milk."""
+    """Has a 30% chance of adding Milk."""
 
     name: str = "Cow"
     coin_value: int = 1
@@ -949,7 +961,7 @@ class Cow(Symbol):
 
 @dataclass
 class GoldenEgg(Symbol):
-    """Golden Egg - a valuable egg."""
+    """Gives 4."""
 
     name: str = "Golden Egg"
     coin_value: int = 4
@@ -959,7 +971,8 @@ class GoldenEgg(Symbol):
 
 @dataclass
 class Diver(Symbol):
-    """Diver - can destroy anchors and pearls for bonus."""
+    """Destroys adjacent Anchor, Coin, Lockbox, Pearl, Oyster, Safe, Treasure Chest, and Mega Chest. Permanently
+    gives 1 for each symbol destroyed."""
 
     name: str = "Diver"
     coin_value: int = 2
@@ -969,7 +982,7 @@ class Diver(Symbol):
 
 @dataclass
 class MegaChest(Symbol):
-    """Mega Chest - gives 100 when destroyed."""
+    """Gives 100 when destroyed."""
 
     name: str = "Mega Chest"
     coin_value: int = 0
@@ -979,7 +992,7 @@ class MegaChest(Symbol):
 
 @dataclass
 class BananaPeel(Symbol):
-    """Banana Peel - destroys adjacent Thief, then destroys itself."""
+    """Destroys adjacent Thief. Gives 3 for each Thief destroyed. Destroys itself."""
 
     name: str = "Banana Peel"
     coin_value: int = 1
@@ -989,7 +1002,7 @@ class BananaPeel(Symbol):
 
 @dataclass
 class Goose(Symbol):
-    """Goose - 1% chance to add Golden Egg."""
+    """Has a 1% chance of adding Golden Egg."""
 
     name: str = "Goose"
     coin_value: int = 1
@@ -999,7 +1012,7 @@ class Goose(Symbol):
 
 @dataclass
 class Magpie(Symbol):
-    """Magpie - costs 1/spin, gives 9 every 4 spins."""
+    """Gives 9 every 4 spins."""
 
     name: str = "Magpie"
     coin_value: int = -1
@@ -1009,7 +1022,7 @@ class Magpie(Symbol):
 
 @dataclass
 class Gambler(Symbol):
-    """Gambler - destroyed when dice roll 1, pays 2 per spin when destroyed."""
+    """Gives 2 every spin when destroyed."""
 
     name: str = "Gambler"
     coin_value: int = 1
@@ -1019,7 +1032,8 @@ class Gambler(Symbol):
 
 @dataclass
 class LightBulb(Symbol):
-    """Light Bulb - adjacent minerals give 2x, destroys after 5 boosts."""
+    """Adjacent Ore and Amethyst, Big Ore, Coal, Diamond, Emerald, Pearl, Ruby, Sapphire, Shiny Pebble, and Void
+    Stone give 2x more Coins. Destroys itself after boosting other symbols 7 times."""
 
     name: str = "Light Bulb"
     coin_value: int = 1
@@ -1029,7 +1043,7 @@ class LightBulb(Symbol):
 
 @dataclass
 class ThreeSidedDie(Symbol):
-    """Three-Sided Die - gives 1-3 randomly."""
+    """Gives 1, 2, or 3 randomly."""
 
     name: str = "Three-Sided Die"
     coin_value: int = 2
@@ -1039,7 +1053,7 @@ class ThreeSidedDie(Symbol):
 
 @dataclass
 class FiveSidedDie(Symbol):
-    """Five-Sided Die - gives 1-5 randomly."""
+    """Gives 1, 2, 3, 4, or 5 randomly."""
 
     name: str = "Five-Sided Die"
     coin_value: int = 3
@@ -1049,7 +1063,7 @@ class FiveSidedDie(Symbol):
 
 @dataclass
 class Sloth(Symbol):
-    """Sloth - gives coins every few spins."""
+    """Gives 4 every 5 spins."""
 
     name: str = "Sloth"
     coin_value: int = 1
@@ -1059,7 +1073,7 @@ class Sloth(Symbol):
 
 @dataclass
 class Hooligan(Symbol):
-    """Hooligan - destroys adjacent Urns/Big Urns/Tombs for 6 each."""
+    """Destroys adjacent Urn, Big Urn, and Tomb. Gives 6 for each symbol destroyed."""
 
     name: str = "Hooligan"
     coin_value: int = 2
@@ -1069,7 +1083,7 @@ class Hooligan(Symbol):
 
 @dataclass
 class Target(Symbol):
-    """Target - gives 2, gives 10 when destroyed by arrows."""
+    """Gives 10 when destroyed."""
 
     name: str = "Target"
     coin_value: int = 2
@@ -1079,7 +1093,7 @@ class Target(Symbol):
 
 @dataclass
 class Rain(Symbol):
-    """Rain - adjacent Flower 2x, adjacent Seeds 50% more likely to grow."""
+    """Adjacent Flower give 2x more Coins. Adjacent Seed are 50% more likely to grow."""
 
     name: str = "Rain"
     coin_value: int = 2
@@ -1089,7 +1103,7 @@ class Rain(Symbol):
 
 @dataclass
 class Jellyfish(Symbol):
-    """Jellyfish - gives 2, grants 1 removal token when removed."""
+    """Gives 1 Removal Token when destroyed. You may choose not to add Jellyfish after choosing it."""
 
     name: str = "Jellyfish"
     coin_value: int = 2
@@ -1099,7 +1113,7 @@ class Jellyfish(Symbol):
 
 @dataclass
 class Pufferfish(Symbol):
-    """Pufferfish - aquatic symbol."""
+    """Gives 2."""
 
     name: str = "Pufferfish"
     coin_value: int = 2
@@ -1109,7 +1123,7 @@ class Pufferfish(Symbol):
 
 @dataclass
 class SandDollar(Symbol):
-    """Sand Dollar - gives 2, gives 10 when removed."""
+    """Gives 10 when destroyed."""
 
     name: str = "Sand Dollar"
     coin_value: int = 2
@@ -1119,7 +1133,7 @@ class SandDollar(Symbol):
 
 @dataclass
 class BarOfSoap(Symbol):
-    """Bar of Soap - cleans adjacent symbols."""
+    """Prevents adjacent Thief from destroying symbols. Adjacent Thief give 3 instead of taking Coins."""
 
     name: str = "Bar of Soap"
     coin_value: int = 1
@@ -1129,7 +1143,8 @@ class BarOfSoap(Symbol):
 
 @dataclass
 class BronzeArrow(Symbol):
-    """Bronze Arrow - pointed symbols give 2x."""
+    """Symbols pointed to give 2x more Coins. Destroys Target, Apple, and Coconut that are pointed to. Gives 10
+    for each Target destroyed. Gives 3 for each Apple and Coconut destroyed."""
 
     name: str = "Bronze Arrow"
     coin_value: int = 0
@@ -1139,7 +1154,8 @@ class BronzeArrow(Symbol):
 
 @dataclass
 class SilverArrow(Symbol):
-    """Silver Arrow - pointed symbols give 3x."""
+    """Symbols pointed to give 3x more Coins. Destroys Target, Apple, and Coconut that are pointed to. Gives 10
+    for each Target destroyed. Gives 3 for each Apple and Coconut destroyed."""
 
     name: str = "Silver Arrow"
     coin_value: int = 0
@@ -1149,7 +1165,8 @@ class SilverArrow(Symbol):
 
 @dataclass
 class GoldenArrow(Symbol):
-    """Golden Arrow - pointed symbols give 4x."""
+    """Symbols pointed to give 4x more Coins. Destroys Target, Apple, and Coconut that are pointed to. Gives 10
+    for each Target destroyed. Gives 3 for each Apple and Coconut destroyed."""
 
     name: str = "Golden Arrow"
     coin_value: int = 0
@@ -1159,7 +1176,7 @@ class GoldenArrow(Symbol):
 
 @dataclass
 class CoconutHalf(Symbol):
-    """Coconut Half - created when Coconut is destroyed."""
+    """Gives 2."""
 
     name: str = "Coconut Half"
     coin_value: int = 2
@@ -1169,7 +1186,7 @@ class CoconutHalf(Symbol):
 
 @dataclass
 class RabbitFluff(Symbol):
-    """Rabbit Fluff - 1.2x better rare odds."""
+    """Rare, Very Rare, and Item are 1.2x more likely to be offered."""
 
     name: str = "Rabbit Fluff"
     coin_value: int = 2
@@ -1179,7 +1196,7 @@ class RabbitFluff(Symbol):
 
 @dataclass
 class MatryoshkaDoll(Symbol):
-    """Matryoshka Doll - contains smaller dolls."""
+    """Gives 1. Adds Matryoshka Doll 2 when destroyed."""
 
     name: str = "Matryoshka Doll"
     coin_value: int = 1
@@ -1189,7 +1206,7 @@ class MatryoshkaDoll(Symbol):
 
 @dataclass
 class VoidCreature(Symbol):
-    """Void Creature - adjacent Empty give +1, gives 8 when destroyed."""
+    """Adjacent Empty spaces give 1. Gives 8 when destroyed."""
 
     name: str = "Void Creature"
     coin_value: int = 0
@@ -1199,7 +1216,7 @@ class VoidCreature(Symbol):
 
 @dataclass
 class EldritchCreature(Symbol):
-    """Eldritch Creature - destroys Cultists/Witches/Hexes, +1 per destroy."""
+    """Destroys adjacent Cultist and Witch. Permanently gives 1 for each symbol destroyed."""
 
     name: str = "Eldritch Creature"
     coin_value: int = 4
@@ -1209,7 +1226,7 @@ class EldritchCreature(Symbol):
 
 @dataclass
 class MidasBomb(Symbol):
-    """Midas Bomb - turns adjacent symbols to gold."""
+    """Destroys itself after 4 spins. Transforms all adjacent symbols into Coin when destroyed."""
 
     name: str = "Midas Bomb"
     coin_value: int = 0
@@ -1219,7 +1236,7 @@ class MidasBomb(Symbol):
 
 @dataclass
 class KingMidas(Symbol):
-    """King Midas - adds Coin each spin, adjacent Coin give 3x."""
+    """Adds 1 Coin each spin. Adjacent Coin give 3x more Coins."""
 
     name: str = "King Midas"
     coin_value: int = 1
@@ -1229,7 +1246,7 @@ class KingMidas(Symbol):
 
 @dataclass
 class Joker(Symbol):
-    """Joker - adjacent suit cards give 2x."""
+    """Adjacent Clubs, Diamonds, Hearts, and Spades give 2x more Coins."""
 
     name: str = "Joker"
     coin_value: int = 3
@@ -1239,7 +1256,7 @@ class Joker(Symbol):
 
 @dataclass
 class CardShark(Symbol):
-    """Card Shark - boosts card symbols."""
+    """Destroys adjacent Clubs, Diamonds, Hearts, Spades, and Joker. Gives 10 for each symbol destroyed."""
 
     name: str = "Card Shark"
     coin_value: int = 2
@@ -1249,7 +1266,8 @@ class CardShark(Symbol):
 
 @dataclass
 class Chef(Symbol):
-    """Chef - boosts food symbols."""
+    """Adjacent Candy, Cheese, Coconut Half, Egg, Golden Egg, Honey, Milk, Omelette, Peach, and Strawberry give 2x
+    more Coins."""
 
     name: str = "Chef"
     coin_value: int = 2
@@ -1259,7 +1277,7 @@ class Chef(Symbol):
 
 @dataclass
 class Dove(Symbol):
-    """Dove - a peaceful bird."""
+    """Gives 2."""
 
     name: str = "Dove"
     coin_value: int = 2
@@ -1269,7 +1287,7 @@ class Dove(Symbol):
 
 @dataclass
 class Omelette(Symbol):
-    """Omelette - created from eggs."""
+    """Gives 3."""
 
     name: str = "Omelette"
     coin_value: int = 3
@@ -1279,7 +1297,7 @@ class Omelette(Symbol):
 
 @dataclass
 class Mine(Symbol):
-    """Mine - adds 1 Ore each spin, adds Mining Pick when destroyed."""
+    """Adds 1 Ore each spin. Adds Mining Pick item when destroyed."""
 
     name: str = "Mine"
     coin_value: int = 4
@@ -1289,7 +1307,7 @@ class Mine(Symbol):
 
 @dataclass
 class MagicKey(Symbol):
-    """Magic Key - opens chests."""
+    """Destroys adjacent Lockbox, Safe, Treasure Chest, and Mega Chest without extinguishing."""
 
     name: str = "Magic Key"
     coin_value: int = 2
@@ -1299,7 +1317,7 @@ class MagicKey(Symbol):
 
 @dataclass
 class Tomb(Symbol):
-    """Tomb - gives 3, adds Spirit when destroyed."""
+    """Adds 2 Spirit when destroyed."""
 
     name: str = "Tomb"
     coin_value: int = 3
@@ -1309,7 +1327,7 @@ class Tomb(Symbol):
 
 @dataclass
 class FrozenFossil(Symbol):
-    """Frozen Fossil - adds Eldritch Creature after 20 spins."""
+    """Destroys itself after 20 spins. Adds 1 Eldritch Creature when destroyed."""
 
     name: str = "Frozen Fossil"
     coin_value: int = 0
@@ -1319,7 +1337,7 @@ class FrozenFossil(Symbol):
 
 @dataclass
 class GeneralZaroff(Symbol):
-    """General Zaroff - destroys adjacent faces for 25 each."""
+    """Destroys an adjacent human. Gives 25 for each human destroyed."""
 
     name: str = "General Zaroff"
     coin_value: int = 1
@@ -1329,7 +1347,8 @@ class GeneralZaroff(Symbol):
 
 @dataclass
 class MrsFruit(Symbol):
-    """Mrs. Fruit - boosts fruit symbols."""
+    """Adjacent Apple, Banana, Cherry, Coconut, Coconut Half, Orange, Peach, Pear, Strawberry, Void Fruit, and
+    Watermelon give 3x more Coins."""
 
     name: str = "Mrs. Fruit"
     coin_value: int = 2
@@ -1339,7 +1358,8 @@ class MrsFruit(Symbol):
 
 @dataclass
 class Beastmaster(Symbol):
-    """Beastmaster - boosts animal symbols."""
+    """Adjacent Bear, Cat, Chicken, Cow, Dog, Goose, Monkey, Mouse, Rabbit, Sloth, Snail, Turtle, and Wolf give 2x
+    more Coins."""
 
     name: str = "Beastmaster"
     coin_value: int = 2
@@ -1497,6 +1517,4 @@ VERY_RARE_SYMBOLS: list[type[Symbol]] = [
 ]
 
 # All symbols combined for debug spawn
-ALL_SYMBOLS: list[type[Symbol]] = (
-    COMMON_SYMBOLS + UNCOMMON_SYMBOLS + RARE_SYMBOLS + VERY_RARE_SYMBOLS
-)
+ALL_SYMBOLS: list[type[Symbol]] = COMMON_SYMBOLS + UNCOMMON_SYMBOLS + RARE_SYMBOLS + VERY_RARE_SYMBOLS

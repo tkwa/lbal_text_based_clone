@@ -40,12 +40,8 @@ class SpinResult:
 
     total_coins: int = 0
     symbol_payouts: list[tuple[str, int, int, str]] = field(default_factory=list)
-    destroyed: list[tuple[str, int, int, str]] = field(
-        default_factory=list
-    )  # (name, row, col, reason)
-    transformed: list[tuple[str, str, int, int]] = field(
-        default_factory=list
-    )  # (from, to, row, col)
+    destroyed: list[tuple[str, int, int, str]] = field(default_factory=list)  # (name, row, col, reason)
+    transformed: list[tuple[str, str, int, int]] = field(default_factory=list)  # (from, to, row, col)
 
 
 class SlotMachine:
@@ -73,22 +69,16 @@ class SlotMachine:
     def get_adjacent_symbols(self, row: int, col: int) -> list[Symbol]:
         """Return list of adjacent non-empty symbols."""
         return [
-            self.grid[r][c]
-            for r, c in self.get_adjacent_positions(row, col)
-            if not isinstance(self.grid[r][c], Empty)
+            self.grid[r][c] for r, c in self.get_adjacent_positions(row, col) if not isinstance(self.grid[r][c], Empty)
         ]
 
     def is_adjacent_to_farmer(self, row: int, col: int) -> bool:
         """Check if position is adjacent to a Farmer symbol."""
-        return any(
-            isinstance(self.grid[r][c], Farmer) for r, c in self.get_adjacent_positions(row, col)
-        )
+        return any(isinstance(self.grid[r][c], Farmer) for r, c in self.get_adjacent_positions(row, col))
 
     def is_adjacent_to_bee(self, row: int, col: int) -> bool:
         """Check if position is adjacent to a Bee symbol."""
-        return any(
-            isinstance(self.grid[r][c], Bee) for r, c in self.get_adjacent_positions(row, col)
-        )
+        return any(isinstance(self.grid[r][c], Bee) for r, c in self.get_adjacent_positions(row, col))
 
     def is_corner(self, row: int, col: int) -> bool:
         """Check if position is a corner of the grid."""
@@ -110,17 +100,11 @@ class SlotMachine:
 
     def is_adjacent_to_dame(self, row: int, col: int) -> bool:
         """Check if position is adjacent to a Dame symbol."""
-        return any(
-            isinstance(self.grid[r][c], Dame) for r, c in self.get_adjacent_positions(row, col)
-        )
+        return any(isinstance(self.grid[r][c], Dame) for r, c in self.get_adjacent_positions(row, col))
 
     def count_adjacent_empty(self, row: int, col: int) -> int:
         """Count adjacent empty spaces."""
-        return sum(
-            1
-            for r, c in self.get_adjacent_positions(row, col)
-            if isinstance(self.grid[r][c], Empty)
-        )
+        return sum(1 for r, c in self.get_adjacent_positions(row, col) if isinstance(self.grid[r][c], Empty))
 
     def process_eater_destruction(self, result: "SpinResult") -> int:
         """Process symbols that eat adjacent symbols. Returns bonus coins."""

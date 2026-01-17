@@ -41,6 +41,9 @@ TODO for either claude or human
     - Added board-aware item effects (Lemon, YellowPepper, BluePepper, GreenPepper, RedPepper, CyanPepper, WhitePepper)
     - CardboardBox gives removal token every 9 spins, Recycling gives reroll token each spin
     - 28 tests passing
+- [ ] Make every docstring's first line the exact description from the wiki
+- [ ] Test that Dwarf returns coins equal to 10x the full value, not base value, of drinks it destroys
+- [ ] Have both the API and UI display the coin number that each symbol generated on each spin. Eg. toddler that eats bubble (1+6) should have a green 7 displayed to the right on the UI
 - [ ] (for human) test game up to this point. Claude should not do todo items beyond this
 - [ ] implement Essences
 - [ ] (for human) test again
